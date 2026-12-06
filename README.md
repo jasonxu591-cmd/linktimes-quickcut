@@ -1,5 +1,7 @@
 # LinkTimes QuickCut · 领拓快剪
 
+[产品官网 · linktimes.cn](https://linktimes.cn/)
+
 领拓快剪是一套面向口播、录屏和短视频的本地剪辑工作流。把原片、参考视频和剪辑要求交给 Codex，生成可在 OpenFilm Studio 中预览和编辑的工程。检查画面、剪点、字幕和声音，确认后再导出成片。
 
 这个仓库当前用于介绍项目和剪辑流程。
