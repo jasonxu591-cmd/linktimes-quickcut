@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "taskId": "task_xxx",
+  "fileId": 123456,
+  "reviewId": "review-01J0000000000000000000000",
+  "countryCode": "PH",
+  "profileVersion": "ph-retail-v1",
+  "decision": "APPROVED",
+  "confidence": 0.92,
+  "summary": "一位女性在菲律宾家庭场景中展示便携风扇，最后带出门通勤。",
+  "contentSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "clientVersion": "customer-review-workflow/1.0.0",
+  "reviewedAt": "2026-11-04T16:20:00+08:00",
+  "videoProfile": {
+    "title": "家庭场景便携风扇演示",
+    "contentType": "PRODUCT_DEMO",
+    "targetAudience": "18-35 岁女性",
+    "language": "en",
+    "keywords": [
+      "便携风扇",
+      "夏季降温",
+      "户外通勤"
+    ],
+    "scenes": [
+      "家庭客厅",
+      "城市街道"
+    ],
+    "people": [
+      "年轻女性",
+      "休闲服装"
+    ],
+    "actions": [
+      "产品展示",
+      "启动使用",
+      "出门携带"
+    ],
+    "sellingPoints": [
+      "便携",
+      "静音",
+      "多档风力"
+    ],
+    "hook": "炎热天气下随身降温",
+    "cta": "了解更多产品",
+    "recommendedUse": "TikTok 产品种草短视频"
+  }
+}

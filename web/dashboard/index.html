@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linktimes 快剪 · 剪辑任务</title>
+  <meta name="description" content="Linktimes 本地剪辑工作台，管理剪辑任务、预览工程和导出成片。">
+  <link rel="icon" type="image/svg+xml" href="/quickcut-icon.svg">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/components/dropdown.css">
+  <link rel="stylesheet" href="/components/cli-status.css">
+  <link rel="stylesheet" href="/components/video-model.css">
+  <link rel="stylesheet" href="/components/confirm-dialog.css">
+  <link rel="stylesheet" href="/product-library.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="/tasks">
+        <img class="brand-icon" src="/quickcut-icon.svg" width="34" height="34" alt="">
+        <span class="brand-copy">Linktimes <span class="brand-product">快剪</span></span>
+      </a>
+      <nav class="view-nav" aria-label="工作台视图">
+        <a href="/products" data-view="products">产品库</a>
+        <a href="/tasks" data-view="edit">剪辑任务</a>
+        <a href="/delivery" data-view="delivery">成品库</a>
+      </nav>
+      <div class="sync">
+        <a class="template-link" href="/templates" data-view="templates" data-title="剪辑模板" aria-current="page">模板</a>
+        <div class="header-model">
+          <button class="dropdown-trigger" type="button" popovertarget="model-menu" aria-label="视频模型"><span>读取视频模型…</span></button>
+          <div id="model-menu" class="dropdown-menu" popover aria-label="选择视频模型">
+            <div class="model-options"></div>
+          </div>
+          <button class="model-help" type="button" popovertarget="model-details" aria-label="视频模型说明" title="视频模型说明">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path d="M9 9a3 3 0 1 1 5 2.24C13 12 12 12.3 12 14M12 17h.01"></path>
+            </svg>
+          </button>
+          <div id="model-details" class="dropdown-menu" popover></div>
+        </div>
+        <button type="button" id="refresh" aria-label="立即刷新" title="立即刷新">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.8-1L20 9M4 15l2.1 3A7 7 0 0 0 17.9 17"/>
+          </svg>
+        </button>
+        <button type="button" class="cli-status" id="cli-status" data-state="checking" aria-label="Linktimes，检测中">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4 17 6-6-6-6m8 14h8"></path>
+          </svg>
+          <span>Linktimes</span>
+          <span class="cli-status-details" aria-live="polite"><span class="cli-status-label">检测中</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <p id="toast" role="status" aria-atomic="true"></p>
+  <dialog id="cli-guide" class="cli-guide" aria-labelledby="cli-guide-title">
+    <form method="dialog" class="cli-guide-heading">
+      <h2 id="cli-guide-title">连接 Linktimes</h2>
+      <button type="submit" aria-label="关闭安装指引">×</button>
+    </form>
+    <p class="cli-guide-copy">连接后可在剪辑中使用 Linktimes 配音、图片和视频生成能力。本地剪辑与预览可以先开始。</p>
+    <p class="cli-guide-copy">点击连接后，在本机自动打开的浏览器中完成账号授权。如果尚未安装或需要更新，把提示交给 Codex 处理即可。</p>
+    <p class="cli-guide-copy" data-login-status role="status" aria-live="polite"></p>
+    <div class="cli-guide-actions">
+      <button type="button" class="primary-button" data-login>连接 Linktimes</button>
+      <button type="button" class="open-project" data-recheck>重新检测</button>
+    </div>
+  </dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form method="dialog">
+      <header class="confirm-dialog-header">
+        <h2 id="confirm-title"></h2>
+        <button type="submit" value="cancel" class="confirm-dialog-close" aria-label="关闭弹窗">×</button>
+      </header>
+      <div class="confirm-dialog-body">
+        <p id="confirm-message"></p>
+      </div>
+      <footer class="confirm-dialog-footer">
+        <button type="submit" value="cancel" class="open-project" autofocus>取消</button>
+        <button type="submit" value="confirm" class="open-project confirm-dialog-primary"></button>
+      </footer>
+    </form>
+  </dialog>
+  <main class="frame">
+    <header class="workspace-heading">
+      <div>
+        <h1 id="workspace-title">剪辑任务</h1>
+        <p id="workspace-description">从素材到成片，逐条预览、修改和确认。</p>
+      </div>
+      <button type="button" class="primary-button create-trigger" id="create-project" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+        新建剪辑
+      </button>
+    </header>
+    <p id="project-created" class="project-created" role="status" hidden></p>
+    <section id="product-view" class="product-library" aria-label="产品库" hidden>
+      <div class="product-library-layout">
+        <aside class="product-sidebar" aria-label="产品目录" hidden>
+          <div class="product-sidebar-head">
+            <label class="product-sidebar-search">
+              <input type="search" placeholder="搜索产品或品牌" aria-label="搜索产品或品牌">
+            </label>
+            <div class="product-type-filter" role="group" aria-label="按产品类型筛选"></div>
+            <div class="product-mobile-bar"></div>
+          </div>
+          <div class="product-sidebar-list"><ul class="product-sidebar-items"></ul></div>
+        </aside>
+        <div class="product-detail-canvas"></div>
+      </div>
+      <dialog class="confirm-dialog" aria-labelledby="product-title">
+        <form method="dialog">
+          <header class="confirm-dialog-header">
+            <h2 id="product-title"></h2>
+            <button type="submit" class="confirm-dialog-close" aria-label="关闭弹窗">×</button>
+          </header>
+          <div class="product-content"></div>
+        </form>
+      </dialog>
+    </section>
+    <section id="template-view" aria-label="剪辑模板" hidden>
+      <form id="template-cloud">
+        <button class="open-project" type="button" id="cloud-import">导入模板包</button>
+        <input hidden type="file" accept=".quickcut" id="cloud-file">
+      </form>
+      <p id="cloud-status" role="status"></p>
+      <ul id="templates" class="template-list" role="list"></ul>
+      <p id="template-status" class="empty-state" role="status">正在读取模板库…</p>
+    </section>
+    <section id="archive-view" aria-label="剪辑任务" hidden>
+      <div class="filters">
+        <div id="filters" role="group" aria-label="按状态筛选"></div>
+        <p id="delivery-summary" class="delivery-summary" hidden></p>
+        <div class="archive-controls">
+          <input id="search" type="search" placeholder="搜索视频或项目" aria-label="搜索视频或项目">
+          <div id="archive-date-filter"></div>
+        </div>
+        <div id="archive-batch" role="group" aria-label="批量操作" hidden>
+          <span id="archive-batch-count" role="status"></span>
+          <button id="archive-batch-copy" class="open-project" type="button" disabled>复制</button>
+          <button id="archive-batch-select-all" class="open-project" type="button">全选</button>
+          <button id="archive-batch-remove" class="open-project" type="button">删除</button>
+          <button id="archive-batch-cancel" class="open-project" type="button">取消</button>
+        </div>
+      </div>
+      <ul id="projects" class="project-list" role="list"></ul>
+      <p id="empty" class="empty-state" role="status" hidden></p>
+    </section>
+  </main>
+  <footer class="frame workspace-footer">
+    <span>Linktimes 快剪</span>
+    <span>工程与成片保存在本机</span>
+    <a href="/about">关于与开源说明</a>
+  </footer>
+  <dialog id="create-project-dialog" class="create-project-dialog" aria-labelledby="create-project-title" aria-describedby="create-project-description">
+    <form id="create-project-form">
+      <header class="create-project-heading">
+        <h2 id="create-project-title">新建剪辑</h2>
+        <button type="button" class="dialog-close" data-close-create aria-label="关闭新建剪辑">×</button>
+      </header>
+      <p id="create-project-description">先记下剪辑需求，再把视频素材交给 Codex 开始制作。</p>
+      <div class="project-form-fields">
+        <label for="project-title">项目名称</label>
+        <input id="project-title" name="title" required maxlength="80" placeholder="例如：新品便携风扇介绍" autocomplete="off">
+        <fieldset class="project-kind">
+          <legend>剪辑类型</legend>
+          <label><input type="radio" name="kind" value="recording" checked><span><strong>口播 / 录屏</strong><small>保留原声，整理剪点与字幕</small></span></label>
+          <label><input type="radio" name="kind" value="montage"><span><strong>素材混剪</strong><small>组合镜头，搭配配音与音乐</small></span></label>
+        </fieldset>
+        <label for="project-brief">剪辑需求 <span class="optional">选填</span></label>
+        <textarea id="project-brief" name="brief" maxlength="8000" rows="5" placeholder="想剪什么内容？可以写下目标时长、画面比例、字幕和配音要求。"></textarea>
+      </div>
+      <p id="create-project-error" class="form-error" role="alert" hidden></p>
+      <footer class="create-project-actions">
+        <button type="button" class="open-project" data-close-create>取消</button>
+        <button type="submit" class="primary-button" id="create-project-submit">创建项目</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="template-preview" aria-labelledby="template-preview-title">
+    <form method="dialog" class="template-preview-heading">
+      <h2 id="template-preview-title"></h2>
+      <button type="submit" class="open-project" aria-label="关闭模板预览" autofocus>关闭</button>
+    </form>
+    <iframe id="template-preview-frame" title="模板预览" sandbox="allow-scripts" allow="fullscreen" allowfullscreen></iframe>
+  </dialog>
+  <dialog id="publication-preview" aria-labelledby="publication-preview-title">
+    <form method="dialog" class="template-preview-heading">
+      <h2 id="publication-preview-title"></h2>
+      <button type="submit" class="open-project" aria-label="关闭发布资料" autofocus>关闭</button>
+    </form>
+    <div id="publication-layout">
+      <section id="publication-cover" aria-labelledby="publication-cover-title">
+        <header class="publication-section-heading">
+          <h3 id="publication-cover-title">封面</h3>
+          <div id="publication-cover-options" role="group" aria-label="封面比例"></div>
+        </header>
+        <div id="publication-cover-image"></div>
+      </section>
+      <section id="publication-plan" aria-labelledby="publication-plan-title">
+        <header class="publication-section-heading">
+          <h3 id="publication-plan-title">发布计划</h3>
+          <span id="publication-plan-state" class="project-state ready" hidden>待确认</span>
+        </header>
+        <article id="publication-plan-content" aria-busy="false"></article>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="edit-notes" aria-labelledby="edit-notes-title" aria-describedby="edit-notes-project">
+    <form method="dialog" class="template-preview-heading">
+      <h2 id="edit-notes-title">剪辑记录</h2>
+      <button type="submit" class="open-project" aria-label="关闭剪辑记录" autofocus>关闭</button>
+    </form>
+    <div class="edit-notes-body">
+      <p id="edit-notes-project"></p>
+      <div id="edit-notes-content" aria-live="polite"></div>
+    </div>
+  </dialog>
+  <dialog id="delivery-note" class="confirm-dialog" aria-labelledby="delivery-note-title" aria-describedby="delivery-note-video">
+    <form>
+      <header class="confirm-dialog-header">
+        <h2 id="delivery-note-title">成片备注</h2>
+        <button type="button" id="delivery-note-close" class="confirm-dialog-close" aria-label="关闭弹窗">×</button>
+      </header>
+      <div class="confirm-dialog-body delivery-note-body">
+        <p id="delivery-note-video"></p>
+        <div class="delivery-note-editor">
+          <input id="delivery-note-input" type="text" maxlength="120" placeholder="输入备注" aria-label="备注" autofocus>
+          <button type="submit" id="delivery-note-save" class="open-project confirm-dialog-primary">保存</button>
+        </div>
+        <p id="delivery-note-error" role="alert" hidden></p>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delivery-preview" aria-labelledby="delivery-preview-title">
+    <form method="dialog" class="delivery-preview-heading">
+      <h2 id="delivery-preview-title"></h2>
+      <button type="submit" class="open-project" aria-label="关闭视频预览" autofocus>关闭</button>
+    </form>
+    <ul id="delivery-preview-files" aria-label="项目成片" hidden></ul>
+    <p id="delivery-preview-status" role="status" hidden></p>
+    <video id="delivery-video" controls playsinline preload="metadata"></video>
+    <p id="delivery-video-error" role="status" hidden>此视频暂时无法播放，请检查文件是否仍在交付目录或用本地播放器打开。</p>
+  </dialog>
+</body>
+</html>
