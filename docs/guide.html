@@ -24,7 +24,11 @@
 </nav>
 <article>
 <h1 id="领拓快剪使用手册">领拓快剪使用手册</h1>
-<p><strong>在对话里说需求，在工作台看结果。</strong> 你可以随时停下来改一处，确认当前预览后再导出。首次使用先看<a href="#%E5%BC%80%E5%A7%8B%E5%89%AA%E8%BE%91">安装与启动</a>。</p>
+<blockquote>
+<p>帮我从 https://github.com/jasonxu591-cmd/linktimes-quickcut 自动安装最新正式版领拓快剪，配好运行环境并打开工作台。</p>
+</blockquote>
+<p>首次使用时，<strong>把上面这句话发给能联网、能操作本机的 AI 助手（Agent）</strong>，让它自动安装。以后直接说“打开快剪”。如果助手无法下载，请用<a href="#%E6%89%8B%E5%8A%A8%E4%B8%8B%E8%BD%BD%E5%A4%87%E7%94%A8%E6%96%B9%E6%A1%88">手动下载备用方案</a>。</p>
+<p><strong>在对话里说需求，在工作台看结果。</strong> 你可以随时停下来改一处，确认当前预览后再导出。</p>
 <div class="grid"><table>
 <thead>
 <tr>
@@ -54,17 +58,17 @@
 <p><a href="#%E9%A2%84%E8%A7%88%E5%92%8C%E6%94%B9%E5%AD%97%E5%B9%95">接着改稿</a>　·　<a href="#%E5%AF%BC%E5%87%BA%E5%92%8C%E6%9F%A5%E7%9C%8B%E6%88%90%E7%89%87">交付成片</a>　·　<a href="#%E6%9B%B4%E5%A4%9A%E7%94%A8%E6%B3%95">更多用法</a>　·　<a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></p>
 <h2 id="开始剪辑">开始剪辑</h2>
 <h3 id="第一次打开">第一次打开</h3>
-<ol>
-<li>从 <a href="https://github.com/jasonxu591-cmd/linktimes-quickcut">GitHub 仓库</a> 选择 <strong>Code → Download ZIP</strong>，解压到长期使用的文件夹。也可以<a href="https://github.com/jasonxu591-cmd/linktimes-quickcut/archive/refs/tags/v0.6.0.zip">下载 0.6.0 正式版源码</a>。发行页的 <code>.json.gz</code> 文件供工作台更新使用。</li>
-<li>用能操作本机文件和运行本机工具的 AI 助手（Agent）打开解压后的项目，选中同时包含 <code>README.md</code> 和 <code>web</code> 的那一层。</li>
-<li>把下面这段话发给助手。首次使用时由助手准备环境，无需自己操作终端。</li>
-</ol>
-<blockquote>
-<p>帮我启动领拓快剪。第一次使用，请检查并准备本机需要的工具，优先在内置浏览器打开剪辑任务页。先不要建项目。</p>
-</blockquote>
+<p>发送本页开头的安装请求后，助手会下载正式版、准备运行环境并启动工作台。若系统弹出权限提示，请核对请求后再授权。</p>
 <p>看到 <strong>剪辑任务</strong> 和 <strong>新建剪辑</strong> 按钮就可以开始。已有素材可在本机剪辑，无需登录 Linktimes。若助手没有内置浏览器，可在它给出的本机地址打开工作台。</p>
 <p><img src="images/quickcut/entry.png" alt="剪辑任务页，右上方有新建剪辑按钮，下方可以按状态、名称和日期查找任务"></p>
 <p><strong>已经安装过？</strong> 在助手里说“打开快剪”。在工作台页脚点 <strong>版本更新与开源说明 → 检查更新</strong>。有新版时先保存所有编辑，等当前任务结束再点 <strong>安装新版 → 确认更新</strong>。旧版没有更新入口时，请助手先核对安装目录和项目备份，再迁移到新版。不要把新文件直接盖到旧工程上。</p>
+<h3 id="手动下载备用方案">手动下载备用方案</h3>
+<p>仅在助手无法自动下载时使用。</p>
+<ol>
+<li>打开 <a href="https://github.com/jasonxu591-cmd/linktimes-quickcut/releases/latest">GitHub 最新正式版</a>，在 <strong>Assets</strong> 中选择 <strong>Source code (zip)</strong>，解压到长期使用的文件夹。<code>.json.gz</code> 文件供工作台更新使用。</li>
+<li>用能操作本机的助手打开解压后同时包含 <code>README.md</code> 和 <code>web</code> 的文件夹。</li>
+<li>告诉助手“请从当前文件夹安装领拓快剪，配好运行环境并打开工作台。”</li>
+</ol>
 <h3 id="建一个项目">建一个项目</h3>
 <p>直接把文件和要求发给助手，或者在工作台点 <strong>新建剪辑</strong>，两种方式选一种。已创建的项目可从任务卡进入，无需重复创建。</p>
 <div class="grid"><table>
