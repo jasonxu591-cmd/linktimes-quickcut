@@ -60,6 +60,13 @@ const assets = new Map([
   ['/components/confirm-dialog.css', ['components/confirm-dialog.css', 'text/css; charset=utf-8']],
   ['/quickcut-icon.svg', ['quickcut-icon.svg', 'image/svg+xml']],
   ['/updates.js',['updates.js','text/javascript; charset=utf-8']],
+  ['/guide', ['../../docs/guide.html', 'text/html; charset=utf-8']],
+  ['/guide.css', ['../../docs/guide.css', 'text/css; charset=utf-8']],
+  ['/guide.js', ['../../docs/guide.js', 'text/javascript; charset=utf-8']],
+  ...['entry','changed','delivery'].map(name => {
+    const file = 'images/quickcut/' + name + '.png';
+    return ['/' + file, ['../../docs/' + file, 'image/png']];
+  }),
   ['/about', ['about.html', 'text/html; charset=utf-8']],
   ['/LICENSE', ['../../LICENSE', 'text/plain; charset=utf-8']],
   ['/THIRD_PARTY_NOTICES.md', ['../../THIRD_PARTY_NOTICES.md', 'text/plain; charset=utf-8']],

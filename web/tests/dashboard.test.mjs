@@ -40,6 +40,13 @@ test('dashboard creates projects through a same-origin API and serves all worksp
   assert.equal((await fetch(origin+'/api/updates',{method:'POST',headers:{Origin:'https://example.com'}})).status,403);
   assert.equal((await fetch(origin+'/updates.js')).status,200);
   assert.match(await (await fetch(origin+'/about')).text(),/检查更新/);
+  assert.match(await (await fetch(origin+'/tasks')).text(),/href="\/guide"/);
+  const manual = await (await fetch(origin+'/guide')).text();
+  assert.match(manual,/从产品资料做创意/);
+  for(const [,link] of manual.matchAll(/(?:src|href)="([^"]+)"/g)){
+    if(link.startsWith('#')) assert.ok(manual.includes('id="'+decodeURIComponent(link.slice(1))+'"'),link);
+    else if(!link.startsWith('https://'))assert.equal((await fetch(new URL(link,origin+'/guide'))).status,200,link);
+  }
   assert.equal((await workspaceService(Number(new URL(origin).port))).origin, origin);
   const post = (body, headers = {}) => fetch(`${origin}/api/projects`, {
     method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', ...headers }, body,

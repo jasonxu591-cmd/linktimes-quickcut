@@ -1306,7 +1306,8 @@ body:has(#template-preview[open]) { overflow: hidden; }
   font-size: .75rem;
 }
 
-.workspace-footer a { margin-inline-start: auto; color: inherit; text-underline-offset: 3px; }
+.workspace-footer a:first-of-type { margin-inline-start: auto; }
+.workspace-footer a { color: inherit; text-underline-offset: 3px; }
 .workspace-footer a:hover { color: var(--accent); }
 
 .cli-guide-copy { color: var(--muted); font-size: .9rem; line-height: 1.7; }
