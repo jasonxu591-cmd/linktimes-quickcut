@@ -24,3 +24,14 @@ export async function availableVideos() {
   }).finally(() => { pending = undefined; });
   return pending;
 }
+
+export const defaultVideoModel='minimax-h3-route-e';
+export function shotModel(options, preference, seconds) {
+  const model=preference?.model || defaultVideoModel;
+  const option=options.find(o=>o.spec.model===model);
+  if(!option) throw Error('所选视频模型不支持 720P 或暂不可用，请核对模型');
+  const {min,max}=option.info;
+  const duration=Math.max(min??1,Math.ceil(seconds));
+  if(!Number.isFinite(duration)||duration>max) throw Error('连续镜头超出所选模型时长，请调整分镜');
+  return {model,resolution:option.spec.resolution,duration};
+}

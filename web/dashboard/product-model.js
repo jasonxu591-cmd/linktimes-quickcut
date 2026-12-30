@@ -60,7 +60,7 @@ export function createProductModel({ visual, product, element, button, dialog, d
         ].join('\n');
         try {
           await navigator.clipboard.writeText(prompt);
-          copy.textContent = '已复制，粘贴给 Codex';
+          copy.textContent = '已复制，粘贴给 Agent';
         } catch {
           input.value = prompt;
           input.readOnly = true;
@@ -69,7 +69,7 @@ export function createProductModel({ visual, product, element, button, dialog, d
         }
       }, 'open-project');
       input.oninput = () => { copy.textContent = '复制建模指令'; };
-      body.append(input, element('p', '复制指令后交给 Codex 执行。如需额外付费，将先向你确认。'), copy);
+      body.append(input, element('p', '复制指令后交给 Agent 执行。如需额外付费，将先向你确认。'), copy);
     }
     display(action, body);
   }

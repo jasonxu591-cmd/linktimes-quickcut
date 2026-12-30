@@ -385,7 +385,7 @@ export function createProductLibrary({ element, appendActionIcon, showToast }) {
       products = data.products;
       controls.hidden = !products.length;
       if (products.length) render();
-      else groups.replaceChildren(element('p', '还没有产品。把产品资料或实拍素材交给 Codex，整理入库后刷新。', 'empty-state'));
+      else groups.replaceChildren(element('p', '还没有产品。把产品资料或实拍素材交给 Agent，整理入库后刷新。', 'empty-state'));
     } catch (error) {
       controls.hidden = true;
       groups.replaceChildren(element('p', error.message || '产品库暂时无法读取，请刷新重试。', 'empty-state'));

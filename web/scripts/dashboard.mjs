@@ -1,12 +1,19 @@
-import { availableVideos } from './video-model.mjs';
-import { execFile, spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { requireComparison } from './film-comparison.mjs';
+import { requireReviewed } from './scene-review.mjs';
+import { skillsApi } from './creative-skills.mjs';
+import { scheduleUpdates, updateApi } from './update-service.mjs';
+import {recoverBatches,batchApi,requireBatchAudit} from './batches.mjs';
+import { workspaceApi, projectCreated,snapshot } from './workspace-api.mjs';
+import { storyApi } from './story-api.mjs';
+import { availableVideos, defaultVideoModel } from './video-model.mjs';
+import { execFile, spawn, fork } from 'node:child_process';
+import { defaultPort as port, launcherProject, projectRoot } from './workspace-service.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, sep } from 'node:path';
 import { promisify } from 'node:util';
 import { requireMediaTools } from './common.mjs';
-import { archivedEditNotes, archivedProject, archivedPublicationPlan, deleteEditTask, deliveryVideo, invalidateProject, openableProject, projectExportTarget, projectIsBusy, saveVideoPreference, sectionDirectory, setDeliveryNote, videoPreference, watchProjectArchive, webRoot } from './project-status.mjs';
+import { listProjects, archivedEditNotes, archivedProject, archivedPublicationPlan, deleteEditTask, deliveryVideo, invalidateProject, openableProject, projectExportTarget, projectIsBusy, saveVideoPreference, sectionDirectory, setDeliveryNote, videoPreference, watchProjectArchive, webRoot } from './project-status.mjs';
 import { projectThumbnail } from './project-thumbnail.mjs';
 import { readCliStatus, startCliLogin, readLoginStatus, stopCliLogin } from './cli-status.mjs';
 import { createProject, ProjectInputError } from './project-create.mjs';
@@ -17,13 +24,25 @@ import { transfer } from './template-cloud.mjs';
 import { readTemplates } from './template-catalog.mjs';
 
 const host = '127.0.0.1';
-const port = Number(process.env.LINKTIMES_QUICKCUT_PORT ?? process.env.WORKFLOW_DASHBOARD_PORT ?? 4319);
-const projectRoot = await realpath(resolve(webRoot, '..'));
-const launcherProject = createHash('sha256')
-  .update(process.platform === 'win32' ? projectRoot.replaceAll('\\', '/').toLowerCase() : projectRoot)
-  .digest('hex');
 const pagePaths = new Set(['/', '/templates', '/tasks', '/delivery', '/products']);
 const assets = new Map([
+  ['/review.css',['review.css','text/css; charset=utf-8']],
+  ['/review',['review.html','text/html; charset=utf-8']],
+  ['/review.js',['review.js','text/javascript; charset=utf-8']],
+  ['/batches',['batches.html','text/html; charset=utf-8']],
+  ['/batches.css',['batches.css','text/css; charset=utf-8']],
+  ['/batches.js',['batches.js','text/javascript; charset=utf-8']],
+  ['/skills',['skills.html','text/html; charset=utf-8']],
+  ['/skills.js',['skills.js','text/javascript; charset=utf-8']],
+  ['/skills.css',['skills.css','text/css; charset=utf-8']],
+  ['/workspace',['workspace.html','text/html; charset=utf-8']],
+  ['/workspace.js',['workspace.js','text/javascript; charset=utf-8']],
+  ['/workspace.css',['workspace.css','text/css; charset=utf-8']],
+  ['/player.js',['player.js','text/javascript; charset=utf-8']],
+  ['/story', ['story.html','text/html; charset=utf-8']],
+  ['/story.css', ['story.css','text/css; charset=utf-8']],
+  ['/story.js', ['story.js','text/javascript; charset=utf-8']],
+  ['/story-model.js', ['story-model.js','text/javascript; charset=utf-8']],
   ['/components/video-model.js', ['components/video-model.js', 'text/javascript; charset=utf-8']],
   ['/components/video-model.css', ['components/video-model.css', 'text/css; charset=utf-8']],
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -40,6 +59,7 @@ const assets = new Map([
   ['/components/confirm-dialog.js', ['components/confirm-dialog.js', 'text/javascript; charset=utf-8']],
   ['/components/confirm-dialog.css', ['components/confirm-dialog.css', 'text/css; charset=utf-8']],
   ['/quickcut-icon.svg', ['quickcut-icon.svg', 'image/svg+xml']],
+  ['/updates.js',['updates.js','text/javascript; charset=utf-8']],
   ['/about', ['about.html', 'text/html; charset=utf-8']],
   ['/LICENSE', ['../../LICENSE', 'text/plain; charset=utf-8']],
   ['/THIRD_PARTY_NOTICES.md', ['../../THIRD_PARTY_NOTICES.md', 'text/plain; charset=utf-8']],
@@ -68,7 +88,7 @@ function send(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-async function readJson(req) {
+async function readJson(req,limit=48*1024) {
   if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] ?? '')) {
     throw Object.assign(new ProjectInputError('请提交 JSON 项目信息'), { status: 415 });
   }
@@ -77,7 +97,7 @@ async function readJson(req) {
   let oversized = false;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > 48 * 1024) {
+    if (size > limit) {
       oversized = true;
       chunks.length = 0;
     } else if (!oversized) chunks.push(chunk);
@@ -230,6 +250,15 @@ const server = createServer(async (req, res) => {
       res.writeHead(204);
       return res.end();
     }
+    if (url.pathname === '/api/updates') return await updateApi(req,res,{
+      origin,send,readJson,stop:stopServer,
+      busy:()=>opening.size || exporting.size || trashing.size || trashingTemplates.size ||
+        listProjects().some(p=>p.busy || ['editing','exporting'].includes(p.state)),
+    });
+    if(url.pathname==='/api/batches')return await batchApi(req,res,url,{send,origin,readJson,snapshot});
+    if (url.pathname === '/api/skills') return await skillsApi(req,res,url,{send,origin,readJson});
+    if (url.pathname === '/api/workspace') return await workspaceApi(req,res,url,{send,origin,readJson,opening,exporting,trashing,syncProjects});
+    if (url.pathname === '/api/story') return await storyApi(req,res,url,{send,origin,readJson,opening,exporting,trashing,syncProjects});
     const path = url.pathname.replace(/\/$/, '') || '/';
     const asset = assets.get(pagePaths.has(path) ? '/' : url.pathname);
     if (req.method === 'GET' && asset) {
@@ -251,6 +280,8 @@ const server = createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/projects') {
       if (req.headers.origin !== origin) return send(res, 403, { error: '请从 Linktimes 快剪创建项目' });
       const result = createProject(await readJson(req));
+      result.workspaceUrl = origin + '/workspace?' + new URLSearchParams({id:result.project.id,page:'assets'});
+      try {projectCreated(result.project.id);} catch {result.warning='项目已创建，暂时无法登记 Agent 待办';}
       syncProjects(true);
       return send(res, 201, result);
     }
@@ -263,7 +294,7 @@ const server = createServer(async (req, res) => {
       if (saving && req.headers.origin !== origin) return send(res, 403, { error: '请从工作台切换模型' });
       const catalog = await availableVideos().catch(() => null);
       if (!catalog) return send(res, 503, { error: '无法读取视频模型，请检查 CLI 版本和授权' });
-      let selected = videoPreference();
+      let selected = videoPreference() ?? { model: defaultVideoModel };
       if (saving) {
         const option = catalog.find(({ info }) => info.id === url.searchParams.get('id'));
         if (!option) return send(res, 400, { error: '该模型暂不支持 720P，请刷新目录' });
@@ -400,6 +431,10 @@ const server = createServer(async (req, res) => {
       const target = projectExportTarget(id, version, revision);
       if (target.error) return send(res, target.status, { error: target.error });
       try {
+        const state=snapshot(id,version);
+        requireReviewed(state.plan,'film',state.film?.view);
+        requireComparison(state.plan,state.film?.view,state.config);
+        requireBatchAudit(id);
         requireMediaTools();
       } catch (error) {
         return send(res, 503, { error: error.message });
@@ -422,7 +457,7 @@ const server = createServer(async (req, res) => {
       const id = decodeURIComponent(task[1]);
       const project = archivedProject(id);
       if (!project) return send(res, 404, { error: '项目归档已移走' });
-      if (exporting.has(id) || projectIsBusy(id)) return send(res, 409, { error: '项目正在处理，请稍后再删除任务' });
+      if (opening.has(id) || exporting.has(id) || projectIsBusy(id)) return send(res, 409, { error: '项目正在处理，请稍后再删除任务' });
       deleteEditTask(project);
       syncProjects();
       return send(res, 200, {});
@@ -495,8 +530,18 @@ const server = createServer(async (req, res) => {
   }
 });
 
+let agentListener;
 server.listen(port, host, () => {
+  recoverBatches(snapshot);
+  if(process.env.LINKTIMES_QUICKCUT_AGENT_URL && !process.env.WORKFLOW_ARCHIVE) {
+    agentListener=fork(join(webRoot,'scripts','agent-listener.mjs'),[],{
+      env:{...process.env,LINKTIMES_QUICKCUT_PORT:String(server.address().port)},
+      stdio:['ignore','ignore','ignore','ipc'],
+    });
+    agentListener.on('error',()=>console.warn('自动唤醒不可用，请在对话中说“继续”'));
+  }
   syncProjects = watchProjectArchive(broadcastProjects);
+  scheduleUpdates();
   console.log(`Linktimes 快剪 http://${host}:${server.address().port}`);
 });
 
@@ -505,9 +550,11 @@ server.on('error', error => {
   process.exitCode = 1;
 });
 
-for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
+function stopServer() {
+  if(agentListener?.connected) agentListener.disconnect();
   stopCliLogin();
   for (const stream of projectStreams) stream.destroy();
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 1500).unref();
-});
+}
+for (const signal of ['SIGINT','SIGTERM']) process.once(signal,stopServer);

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快剪 · 成片复核</title><link rel="stylesheet" href="/review.css">
+<header><a id="back">← 创作空间</a>　 /　成片复核</header>
+<main><section><video id="film" playsinline preload="metadata"></video>
+<p><button id="watch">从头审听全片</button> <span id="clock"></span></p>
+<p id="message" role="status">正在检查当前交付文件…</p></section>
+<article hidden><h2 id="title"></h2><details><summary>查看技术扫描与导出记录</summary><pre id="scan"></pre></details>
+<h3>01　动态审听</h3>
+<textarea id="picture" placeholder="动作与效果、构图、字幕、前后连续性，记录具体时点"></textarea>
+<textarea id="sound" placeholder="口播自然度、气口、音画同步、混音和异常声，记录具体时点"></textarea>
+<label hidden id="silence"><input type="checkbox" id="silent">已核实本版有意静音或极低音量</label>
+<h3>02　逐剪点回放</h3><div id="cuts"></div>
+<h3>03　复核结论</h3><textarea id="fix" placeholder="退回时填写问题时点、修复动作和需保留内容"></textarea>
+<button id="fail">退回修正</button> <button id="pass">确认审听通过</button>
+<form id="results" hidden><h3>04　投放反馈</h3>
+<p>按同一统计窗口录入累计值。再次保存会更新本版数据。</p>
+<label>市场<input name="market" required></label><label>渠道及来源<input name="source" required></label>
+<label>同条件对照组<input name="cohort" required></label><label>统计天数<input name="days" type="number" min="1" required></label>
+<label>曝光<input name="views" type="number" min="1" required></label><label>点击<input name="clicks" type="number" min="0" required></label>
+<label>点击归因订单<input name="orders" type="number" min="0" required></label>
+<label>开始播放数<input name="starts" type="number" min="1"></label>
+<label>播放满三秒数<input name="held" type="number" min="0"></label>
+<label>完整播放数<input name="completed" type="number" min="0"></label>
+<button>保存投放反馈</button><p id="summary"></p></form></article></main>
+<script type="module" src="/review.js"></script></html>

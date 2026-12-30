@@ -101,13 +101,13 @@ const style = `<style id="linktimes-quickcut-studio">
   }
 </style>`;
 const script = `<script id="linktimes-quickcut-template">(${showProjectDetails.toString()})();</script>`;
-const icon = readFileSync(new URL('../dashboard/quickcut-icon.png', import.meta.url)).toString('base64');
+const icon = readFileSync(new URL('../dashboard/quickcut-icon.svg', import.meta.url)).toString('base64');
 
 const html = readFileSync(editorPage, 'utf8');
 if (!html.includes('</head>')) throw new Error('找不到 OpenFilm Studio 页面的 </head>');
 const brandedHtml = html
   .replace(/<title>[^<]*<\/title>/, '<title>Linktimes 快剪</title>')
-  .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="image/png" sizes="128x128" href="data:image/png;base64,${icon}">`);
+  .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,${icon}">`);
 const styledHtml = installedStyle.test(brandedHtml)
   ? brandedHtml.replace(installedStyle, style)
   : brandedHtml.replace('</head>', `${style}\n</head>`);

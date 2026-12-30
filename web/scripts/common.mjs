@@ -11,7 +11,7 @@ const mediaTools = ['ffmpeg', 'ffprobe'];
 export function run(command, args, options = {}) {
   const result = spawnSync(command, args, { stdio: 'inherit', ...options });
   if (result.error?.code === 'ENOENT' && mediaTools.includes(command)) {
-    throw new Error(`本机尚未准备好 ${command}。请让 Codex 安装或检查 FFmpeg（包含 ffprobe），完成后重新打开本项目。`);
+    throw new Error(`本机尚未准备好 ${command}。请让 Agent 安装或检查 FFmpeg（包含 ffprobe），完成后重新打开本项目。`);
   }
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`${command} 执行失败 (${result.status})`);

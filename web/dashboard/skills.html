@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>创作技能 · Linktimes 快剪</title>
+    <link rel="icon" href="/quickcut-icon.svg" />
+    <link rel="stylesheet" href="/skills.css" />
+    <script type="module" src="/skills.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/tasks"><img width="30" alt="" src="/quickcut-icon.svg" />Linktimes 快剪</a>
+        <nav>
+          <a href="/products">产品库</a><a href="/tasks">剪辑任务</a><a href="/delivery">成品库</a
+          ><a href="/skills" aria-current="page">创作技能</a><a href="/templates">模板</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar">
+        <div>
+          <h1>创作技能</h1>
+          <p>用样片和反馈积累自己的创作方法。每次在创作空间里按需选用。</p>
+        </div>
+        <button class="primary" data-act="create">＋ 创建技能</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="library">正在读取本机技能…</div>
+    </main>
+    <dialog>
+      <form id="editor">
+        <div class="bar">
+          <h2 id="title"></h2>
+          <button type="button" aria-label="关闭" data-act="close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p role="alert" id="error"></p>
+        <div class="end">
+          <button type="button" data-act="close">取消</button><button class="primary" id="save">保存</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -26,13 +26,13 @@ const renderPhases = {
   finishing: '整理成片',
 };
 
-async function renderVideo(path, output, reportStage) {
+async function renderVideo(path, output, reportStage, subtitles) {
   prepareOpenfilmProject(path);
   process.chdir(path);
   process.env.OPENFILM_NO_BROWSER = '1';
   let lastFrameUpdate = 0;
   const result = await runFilmCommand('render', [], {
-    subtitles: true,
+    subtitles,
     out: output,
     onProgress(done, total) {
       const now = Date.now();
@@ -94,7 +94,7 @@ async function exportFilm({ project, path, delivery, plan, revision, duration, p
   const timelineOnly = doc.tracks.some(track => track.captions);
   const captions = async () => filmSubtitleSrt((await subtitlesForExport(path, { timelineOnly })).cues);
   const srt = await captions();
-  if (!srt) throw new TaskExportError('当前工程没有可导出的字幕');
+
   const stem = previous ? basename(previous, extname(previous)) : group || basename(project).slice(9);
   const video = `${stem}.mp4`;
   const subtitle = `${stem}.srt`;
@@ -102,7 +102,7 @@ async function exportFilm({ project, path, delivery, plan, revision, duration, p
   const staging = mkdtempSync(join(project, '.export-'));
   try {
     const output = join(staging, video);
-    await renderVideo(path, output, reportStage);
+    await renderVideo(path, output, reportStage, !!srt);
     reportStage('校验成片 · 完整解码');
     const verified = verifyVideo(output, { width: doc.stage.w, height: doc.stage.h, duration });
     reportStage('逐帧检查与响度测量');
@@ -114,9 +114,9 @@ async function exportFilm({ project, path, delivery, plan, revision, duration, p
 
     reportStage('归档成片');
     ensureDeliveryDirectory(project, delivery);
-    writeFileSync(join(staging, subtitle), srt, 'utf8');
-    const files = [{ name: subtitle }];
-    if (plan !== join(delivery, planName)) {
+    if(srt) writeFileSync(join(staging, subtitle), srt, 'utf8');
+    const files = srt ? [{ name: subtitle }] : previous ? [{name:subtitle,remove:true}] : [];
+    if (plan && plan !== join(delivery, planName)) {
       copyFileSync(plan, join(staging, planName));
       files.push({ name: planName });
     }
@@ -129,8 +129,8 @@ async function exportFilm({ project, path, delivery, plan, revision, duration, p
     const notes = !group && archivedEditNotes(basename(project));
     const lastPreview = notes && [...readFileSync(notes, 'utf8').matchAll(/^- 第 *(\d+) *版(?=[：:\s])/gm)].at(-1);
     const confirmed = group ? `「${group}」已确认` : lastPreview ? `第 ${lastPreview[1]} 版确认` : '当前版本已确认';
-    publishFiles(staging, delivery, files, () => markProject(project, 'exported', '成片已核验并归档', {
-      note: `${confirmed}，已导出带字幕成片 ${video} 并通过完整解码。${reviewSummary(review)}`,
+    publishFiles(staging, delivery, files, () => markProject(project, 'exported', '已导出归档 · 待动态审听和剪点复核', {
+      note: `${confirmed}，已导出${srt?"带字幕":""}成片 ${video} 并通过完整解码。${reviewSummary(review)}`,
     }));
     try { saveReview(path, review); }
     catch { console.warn('审片报告未保存，摘要见剪辑记录。'); }

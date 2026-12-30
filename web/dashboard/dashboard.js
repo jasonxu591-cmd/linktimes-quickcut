@@ -135,6 +135,26 @@ templatePreview.addEventListener('click', event => {
   }
 });
 
+async function refreshResume() {
+  const link = document.getElementById('resume-project');
+  link.hidden = true;
+  if (view !== 'edit') return;
+  try {
+    const response = await fetch('/api/workspace?action=resume');
+    if (!response.ok) return;
+    const item = await response.json();
+    if (view !== 'edit' || !item.available) return;
+    const position = item.index != null ? '镜 ' + (item.index + 1)
+      : item.t != null ? item.t.toFixed(1) + ' 秒' : item.stage;
+    link.href = item.path;
+    link.title = [item.title, position].filter(Boolean).join(' · ');
+    link.querySelector('span').textContent = link.title;
+    link.hidden = false;
+  } catch { /* The task list remains available even without a checkpoint. */ }
+}
+window.addEventListener('pageshow', event => { if (event.persisted) void refreshResume(); });
+window.addEventListener('focus', () => void refreshResume());
+
 function showViewFromLocation() {
   const path = location.pathname.replace(/\/$/, '');
   const current = views.find(link => link.pathname === path) ?? views.find(link => link.dataset.view === 'edit');
@@ -147,6 +167,7 @@ function showViewFromLocation() {
     if (preview.open) preview.close();
   }
   view = current.dataset.view;
+  void refreshResume();
   const isTemplateView = view === 'templates';
   if (view !== 'edit') createdProject.hidden = true;
   templateView.hidden = !isTemplateView;
@@ -368,7 +389,7 @@ async function loadTemplates() {
     templateList.replaceChildren(...templates.map(templateCard));
 
     templateStatus.hidden = templates.length > 0;
-    templateStatus.textContent = '还没有剪辑模板\n把喜欢的画面布局告诉 Codex，整理成模板后会显示在这里。';
+    templateStatus.textContent = '还没有剪辑模板\n把喜欢的画面布局告诉 Agent，整理成模板后会显示在这里。';
   } catch {
     templateStatus.textContent = '无法读取模板库，请刷新重试';
     templateStatus.hidden = false;
@@ -675,7 +696,7 @@ function render() {
   empty.hidden = visible.length > 0;
   empty.textContent = available.length ? (delivery ? '没有符合筛选条件的成片' : '没有符合筛选条件的项目')
     : delivery ? '还没有成片\n剪辑工程确认并导出后，可以在这里预览和管理。'
-      : '开始第一条剪辑\n点击「新建剪辑」记下需求，再把视频素材交给 Codex。';
+      : '开始第一条剪辑\n点击「新建剪辑」记下需求，在创作空间导入素材。';
   if (preview.open) renderDeliveryPreview();
 }
 
@@ -757,15 +778,17 @@ function editCard(entry) {
   selection.append(selectionCheckbox(entry, controls));
   card.append(selection);
   if (controls.selected.size) return card;
-  if (version) {
-    const label = opening.get(project.id) === version.id ? '正在打开' : '预览';
-    const open = actionButton(project, 'open', '', false, () => openProject(project, version.id, title));
-    open.className = 'project-open';
-    open.dataset.version = version.id;
-    open.setAttribute('aria-label', `${label} · ${title}`);
-    open.setAttribute('aria-disabled', String(opening.has(project.id) || managing.has(project.id)));
-    card.append(open);
+  function openWorkspace(page) {
+    const params=new URLSearchParams({id:project.id});
+    if (page === 'shots') params.set('page', page);
+    if(version)params.set('version',version.id);
+    location.assign('/workspace?'+params);
   }
+  const open = actionButton(project,'workspace','',false,openWorkspace);
+  open.className='project-open';
+  open.setAttribute('aria-label','进入创作空间 · '+title);
+  open.setAttribute('aria-disabled','false');
+  card.append(open);
   const delivered = exportedFile && deliveryArtifacts(project, exportedFile);
   const coverSource = delivered?.covers.length
     ? { covers: delivered.covers, video: exportedFile }
@@ -778,6 +801,12 @@ function editCard(entry) {
     button.append(label);
     if (version) button.dataset.version = version.id;
     tools.append(button);
+  }
+  addArtifact('workspace','创作空间','M3 4h18v16H3ZM3 9h18M9 9v11',openWorkspace);
+  if(exportedFile && version?.id==='latest') addArtifact('review','审听','M3 4h18v16H3ZM10 8l6 4-6 4Z',()=>location.assign('/review?id='+encodeURIComponent(project.id)));
+  if(version) addArtifact('open','Studio','M4 4h16v16H4ZM10 8l6 4-6 4Z',()=>openProject(project,version.id,title));
+  if (project.hasStoryboard) {
+    addArtifact('story','分镜','M3 5h18v14H3ZM9 5v14M15 5v14',()=>openWorkspace('shots'));
   }
   if (project.hasEditDirectory) {
     addArtifact('folder', '目录',
@@ -812,7 +841,7 @@ function editCard(entry) {
 }
 
 async function exportTask({ project, version }) {
-  if (!canManageProject(project)) return;
+  if (!canManageProject(project) || !confirm('确认当前工程已定稿并导出？')) return;
   submittingExports.set(project.id, version.id);
   render();
   const params = new URLSearchParams({ version: version.id, revision: version.updatedAt });
@@ -1448,16 +1477,10 @@ createDialog.addEventListener('close', () => createButton.focus());
 createForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (creatingProject) return;
-  const title = createForm.elements.title.value.trim();
   const brief = createForm.elements.brief.value.trim();
   const kind = createForm.elements.kind.value;
-  if (!title) {
-    createError.textContent = '请填写项目名称。';
-    createError.hidden = false;
-    createForm.elements.title.focus();
-    return;
-  }
-  if (title.length > 80 || brief.length > 8000 || !['recording', 'montage'].includes(kind)) {
+  const title = createForm.elements.title.value.trim() || Array.from(brief.split(/\r?\n/)[0]).slice(0,20).join('') || '新剪辑';
+  if (title.length > 80 || brief.length > 8000 || !['auto', 'recording', 'montage', 'script', 'creative'].includes(kind)) {
     createError.textContent = '请检查项目名称和剪辑需求的长度，并选择剪辑类型。';
     createError.hidden = false;
     return;
@@ -1479,27 +1502,14 @@ createForm.addEventListener('submit', async event => {
     if (!data.project?.id || typeof data.directory !== 'string') {
       throw new Error('项目已提交，但未返回项目位置。请刷新列表核对后再操作。');
     }
-    createDialog.close();
-    createForm.reset();
-
-    search.value = '';
-    archiveControls.edit.date = '';
-    archiveControls.edit.selected.clear();
-
-    createdProject.textContent = `已创建「${title}」。把素材和项目位置交给 Codex，即可开始剪辑。\n${data.directory}`;
-    createdProject.hidden = false;
-    history.pushState(null, '', '/tasks?status=attention');
-    showViewFromLocation();
-    connected = false;
-    await refresh();
-    showToast('剪辑项目已创建');
+    location.assign('/workspace?id='+encodeURIComponent(data.project.id));
   } catch (error) {
     createError.textContent = error.message || '暂时无法创建项目，请稍后重试。';
     createError.hidden = false;
   } finally {
     creatingProject = false;
     createSubmit.disabled = false;
-    createSubmit.textContent = '创建项目';
+    showBriefMode();
     createForm.removeAttribute('aria-busy');
     for (const button of closeCreateButtons) button.disabled = false;
   }
@@ -1508,3 +1518,14 @@ createForm.addEventListener('submit', async event => {
 search.addEventListener('input', render);
 window.addEventListener('popstate', showViewFromLocation);
 showViewFromLocation();
+
+const originalBrief = createForm.elements.brief.placeholder;
+function showBriefMode() {
+  const script = createForm.elements.kind.value === 'script';
+  createForm.querySelector('[for="project-brief"]').textContent = script ? '成片文案' : '剪辑需求（选填）';
+  createForm.elements.brief.required = script;
+  createForm.elements.brief.placeholder = script ? '粘贴旁白或字幕文案，按句号、换行和长度自动拆分镜头。' : originalBrief;
+  createSubmit.textContent = script ? '拆分镜头' : '创建项目';
+}
+createForm.addEventListener('change', showBriefMode);
+createForm.addEventListener('reset',()=>queueMicrotask(showBriefMode));

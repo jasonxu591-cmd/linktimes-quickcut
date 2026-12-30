@@ -1,0 +1,648 @@
+{
+  "info": "V7 final.json 摘录，仅保留回归所需脚本、判断和分数。移除来源标识、个人上下文及素材引用。",
+  "primary": {
+    "format": "mechanism",
+    "reference": "speech",
+    "audio": "voice",
+    "scene": {
+      "condition": "客厅推拉窗的内侧，室内侧直段凸轨，窗轨凸起和灰垫的向下开口",
+      "baseline": "侧面看像一块平底垫，凸起挡在下面",
+      "check": "检查接合处两侧是否同时可见，不用俯视遮住悬空，不代表其他轨宽",
+      "fallback": "保留原需求，缩到一个清晰的接触和停手检查；仍看不清就撤回",
+      "pitch": {
+        "form": "reply",
+        "hook": "买错了？看着是平的，怎么跨这条凸起",
+        "turn": "手指捏住握柄两侧向外小角度转腕，沿轨道截面将缺口向下落",
+        "payoff": "端面露出凸起位于凹口中间，两瓣分列两边，手保持自然支撑"
+      },
+      "claim": "process",
+      "path": {
+        "kind": "mechanism",
+        "reason": "看到凹口朝下后，可以带着明确的轮廓去检查自家轨型。",
+        "claim": "示意中向下开口对准凸棱，两片灰垫分处两侧。",
+        "test": "illustration",
+        "reject": "只拍俯视看不到两瓣位置，或者把示意说成所有凸轨都合尺寸。"
+      }
+    },
+    "demo": {
+      "operation": "fit",
+      "outcome": "engaged",
+      "support": "documented",
+      "target": "窗轨凸起和灰垫的向下开口",
+      "pain": "在手机上分不清平槽和凸轨刷的区别",
+      "benefit": "下单前能分辨自家窗轨和这种槽口是否值得核对",
+      "destination": "端面露出凸起位于凹口中间，两瓣分列两边，手保持自然支撑",
+      "counterexample": "用俯视遮掉缺口，让平底看起来像卡合",
+      "basis": "说明图 Align 与 Track Fit 示意灰垫中槽朝下对准凸轨，垫的两边分处凸轨两侧"
+    },
+    "pace": "约13秒，前两秒入题，接着六秒保留作用过程，三秒验看余量，最后两秒回到日常动作",
+    "cta": "停在刷底与轨端，建议核对尺寸再下单",
+    "opening": "买错了？看着是平的，怎么跨这条凸起",
+    "reason": "下单前能分辨自家窗轨和这种槽口是否值得核对",
+    "before": "侧面看像一块平底垫，凸起挡在下面",
+    "action": "手指捏住握柄两侧向外小角度转腕，沿轨道截面将缺口向下落",
+    "after": "端面露出凸起位于凹口中间，两瓣分列两边，手保持自然支撑",
+    "limit": "画面标注 Demo lang，限眼前接触动作和局部变化，不外推清洁程度或适配范围",
+    "test": "检查接合处两侧是否同时可见，不用俯视遮住悬空，不代表其他轨宽",
+    "emotion": "先看出不便，看到产品作用后再决定是否值得用",
+    "sound": "生活化菲律宾女声。先听问题，动作处留半拍给接触声，最后一句落在结果上。",
+    "line": "Akala ko flat. May uka pala sa ilalim. May nakaangat din ba sa bintana n’yo? Tingnan muna bago umorder."
+  },
+  "secondary": "说明图 Slide 示意握柄沿凸轨长向滑动，刷垫直接接触轨根的松散脏物，滑过一段再提起观察",
+  "idea": {
+    "candidateId": "H05",
+    "script": {
+      "format": "mechanism",
+      "reference": "speech",
+      "audio": "voice",
+      "scene": {
+        "condition": "客厅推拉窗的内侧，室内侧直段凸轨，窗轨凸起和灰垫的向下开口",
+        "baseline": "侧面看像一块平底垫，凸起挡在下面",
+        "check": "检查接合处两侧是否同时可见，不用俯视遮住悬空，不代表其他轨宽",
+        "fallback": "保留原需求，缩到一个清晰的接触和停手检查；仍看不清就撤回",
+        "pitch": {
+          "form": "reply",
+          "hook": "买错了？侧面像块平垫，怎么刷凸条下面这一边？蓝绒贴在凸条脚下",
+          "turn": "手指从柄两侧自然合握，稍转腕露出底下的槽，开口朝下跨住凸边。端面近景直接接一小段前推，近侧垫脚碰到蓝绒，把它推过晾衣夹正对的那一点",
+          "payoff": "保持低机位，凸条就在凹口中央，两瓣分列两边。刚才贴在轨根的蓝绒弯在近侧垫脚前，原落点露白。远处仍有松绒"
+        },
+        "claim": "process",
+        "path": {
+          "kind": "mechanism",
+          "reason": "翻底后能看清凸棱落在两瓣之间，近侧垫脚还能碰到棱脚的绒，让我知道回家该核对哪种轮廓。",
+          "claim": "在示意的凸轨上，中槽朝下时两瓣分处两侧，短推时近侧垫脚带动脚边蓝绒。",
+          "test": "illustration",
+          "reject": "若端面看见灰垫仍骑在棱顶，或蓝绒在垫脚碰到前已经移位，便没演出这次接触。"
+        }
+      },
+      "demo": {
+        "operation": "fit",
+        "outcome": "engaged",
+        "support": "documented",
+        "target": "窗轨凸起和灰垫的向下开口",
+        "pain": "在手机上分不清平槽和凸轨刷的区别",
+        "benefit": "下单前能分辨自家窗轨和这种槽口是否值得核对",
+        "destination": "端面露出凸起位于凹口中间，两瓣分列两边，手保持自然支撑",
+        "counterexample": "用俯视遮掉缺口，让平底看起来像卡合",
+        "basis": "说明图 Align 与 Track Fit 示意灰垫中槽朝下对准凸轨，垫的两边分处凸轨两侧"
+      },
+      "pace": "约 12 秒，2 秒问买错了没有，2 秒转腕落下，4 秒顺轨推向蓝绒，2 秒看槽口和接触点，最后 2 秒请观众核对家里轨形",
+      "cta": "停在轨端与弯起的蓝绒，提醒对照自家轨形和尺寸再买",
+      "opening": "买错了？侧面像块平垫，怎么刷凸条下面这一边？蓝绒贴在凸条脚下",
+      "reason": "下单前能分辨自家窗轨和这种槽口是否值得核对",
+      "before": "买错了？侧面像块平垫，怎么刷凸条下面这一边？蓝绒贴在凸条脚下",
+      "action": "手指从柄两侧自然合握，稍转腕露出底下的槽，开口朝下跨住凸边。端面近景直接接一小段前推，近侧垫脚碰到蓝绒，把它推过晾衣夹正对的那一点",
+      "after": "保持低机位，凸条就在凹口中央，两瓣分列两边。刚才贴在轨根的蓝绒弯在近侧垫脚前，原落点露白。远处仍有松绒",
+      "limit": "画面标注 Demo lang，限眼前接触动作和局部变化，不外推清洁程度或适配范围",
+      "test": "同框保留侧面衣夹、蓝绒和端面。要看到垫脚先触到蓝绒才弯，转腕后一直能认出凸缘与槽口，不能靠换角度表示适配",
+      "emotion": "先看出不便，看到产品作用后再决定是否值得用",
+      "sound": "生活化菲律宾女声。先听问题，动作处留半拍给接触声，最后一句落在结果上。",
+      "line": "Flat ba ’to? May uka pala! Tingnan mo, umusog ’yung asul sa gilid. Ganyan din ba ang riles n’yo?"
+    },
+    "need": {
+      "situation": "买刷前翻看自家的窗轨轮廓",
+      "obstacle": "在手机上分不清平槽和凸轨刷的区别",
+      "mechanism": "手指从柄两侧自然合握，稍转腕露出底下的槽，开口朝下跨住凸边。端面近景直接接一小段前推，近侧垫脚碰到蓝绒，把它推过晾衣夹正对的那一点",
+      "proof": "保持低机位，凸条就在凹口中央，两瓣分列两边。刚才贴在轨根的蓝绒弯在近侧垫脚前，原落点露白。远处仍有松绒",
+      "basis": "说明图 Align 与 Track Fit 示意灰垫中槽朝下对准凸轨，垫的两边分处凸轨两侧"
+    },
+    "title": "在手机上分不清平槽和凸轨刷的区别 · 窗轨凸起和灰垫的向下开口",
+    "detail": "约 12 秒，2 秒问买错了没有，2 秒转腕落下，4 秒顺轨推向蓝绒，2 秒看槽口和接触点，最后 2 秒请观众核对家里轨形",
+    "locations": [
+      {
+        "mode": "ugc",
+        "place": "客厅推拉窗的内侧",
+        "person": "25至35岁菲律宾女性，仅手和前臂；玻璃与邻居均无脸",
+        "product": "薄荷绿弧纹直柄与灰色双瓣凹口纤维垫",
+        "light": "室内窗边自然光，锁住曝光，拒绝用亮度暗示清洁",
+        "layout": "手背朝室内，铝轨端部可见，侧面有晾衣夹",
+        "camera": "手机靠内窗框先看手中刷底，再移向凸条横断面",
+        "market": "菲律宾",
+        "trigger": "买刷前翻看自家的窗轨轮廓",
+        "basis": "手机有支点，手腕顺着凸轨方向活动，留出接触与观察空间",
+        "avoid": "棚拍、倒影人脸、照搬样片、变色、刷体变形"
+      }
+    ]
+  },
+  "reader": {
+    "grades": {
+      "tension": [
+        3,
+        "手机侧图看不懂底部，担心买错是选购凸轨刷时具体的犹豫。"
+      ],
+      "intent": [
+        3,
+        "有同形凸轨的人会想再查规格，缺少槽宽仍会拦住一部分订单。"
+      ],
+      "fit": [
+        4,
+        "纵向缺口与两瓣分列直接回答平底疑问，换成平垫便没有这个发现。"
+      ],
+      "proof": [
+        4,
+        "同框看棱顶、两瓣边沿和绒弯曲的先后，可识别假对位，也限定在近侧一点。"
+      ],
+      "stop": [
+        3,
+        "平面正对凸棱有直观冲突，但比另一条手靠近窗角更依赖拍清端面。"
+      ],
+      "stay": [
+        3,
+        "先揭开槽底，再看垫脚是否真到棱根，两个答案依次给出，短推四秒略长。"
+      ],
+      "reward": [
+        4,
+        "原来像平底的垫子分到两边，蓝绒随即移位，意外感和开头的疑问对应。"
+      ],
+      "share": [
+        3,
+        "正一起买清洁工具的家人可暂停端面画面，互发自家窗轨照片核对。"
+      ]
+    },
+    "watch": {
+      "driver": "confidence",
+      "effectKey": "两侧分列对位",
+      "scope": "local",
+      "cause": "槽口跨棱后近侧垫脚推动根部蓝绒，使我看懂这个开口和凸边的位置关系。",
+      "inference": false,
+      "route": "decision",
+      "resultType": "position",
+      "owner": "product",
+      "benefitFrame": "凸条居中、两瓣垂到两侧时，近侧蓝绒刚好在垫脚前折弯。",
+      "proofRead": {
+        "visible": true,
+        "solves": true,
+        "observation": "以凸棱和衣夹为参照，原先像平面的垫底分列两边，蓝绒被近侧垫脚推过夹子所对位置，远处绒没动。",
+        "nextStep": "买前我会从端面找家里的凸棱并核对宽度，能初筛轨型，仍得查商品尺寸。"
+      },
+      "buyerQuestion": {
+        "pain": "在手机上分不清平槽和凸轨刷的区别",
+        "benefit": "下单前能分辨自家窗轨和这种槽口是否值得核对",
+        "reason": "看到凹口朝下后，可以带着明确的轮廓去检查自家轨型。",
+        "objection": "看到凹口还不能判断槽宽，量不准就不愿下单。"
+      },
+      "retention": {
+        "kept": true,
+        "why": "原本怕平底垫被棱顶挡住，转腕露槽再沿棱短推，最后停在端面，保留了供我对照的轮廓。"
+      },
+      "mode": "objection",
+      "moment": "刷到商品页正想因家里窗轨凸起而放弃时，发现底面另有凹槽。",
+      "change": "从侧看一片平灰，转为端面能看到凸棱夹在两瓣间，蓝绒原位露出白底。",
+      "burden": "natural",
+      "payoff": "静音看得到垫脚落在棱侧接触松绒，可据此判断自家是否有值得核对的同类凸轨。",
+      "simplify": "首帧让凸棱和灰垫同框，转腕后固定端面完成短推，衣夹留在边缘作参照。"
+    },
+    "life": "我在手机上挑窗轨刷，看自家铝窗中间有凸棱，商品侧照却像平底，怕买回来只能蹭到棱顶。",
+    "objection": "看懂了槽朝哪边，还是不知道我家的凸棱能否放进这个槽，缺尺寸我会先不下单。",
+    "swipe": "前两秒若只看见一块灰垫，凸条和根部蓝绒都在画外，我会当成普通开箱划走。",
+    "frames": [
+      "侧看平底对着凸条",
+      "翻底对准凸起下落",
+      "端面展示两瓣分列"
+    ]
+  },
+  "history": [
+    {
+      "id": "H01",
+      "pain": "下摆垂落点有一小撮灰绒",
+      "benefit": "给刚洗的帘边腾出一个落点，不想刚挂就蹭灰",
+      "target": "白帘垂落点上的深色松绒",
+      "score": 76,
+      "appeal": 3.75,
+      "kind": "story",
+      "frames": [
+        "一手提住垂落物",
+        "顺轨拨开局部浮绒",
+        "露出原位与旁侧余绒"
+      ],
+      "reasons": [
+        "与候选 H06 的购买理由和证明重复"
+      ],
+      "reserve": false,
+      "watch": {
+        "mode": "story",
+        "driver": "relief",
+        "effectKey": "拨开遮挡露底",
+        "route": "handoff",
+        "resultType": "move",
+        "owner": "product",
+        "scope": "local",
+        "proofRead": {
+          "visible": true,
+          "solves": true,
+          "observation": "同一缺漆点旁，深绒从白帘下方移到右侧，原来的浅色轨面可见。",
+          "nextStep": "可以把帘子放回这次的落点，旁侧灰绒另捡，不能保证帘子从此不沾灰。"
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "pain": "碎屑散在长轨多处，湿擦前想先集中处理",
+      "benefit": "把分散的浮屑赶到手边一处，纸巾有一个明确接手点",
+      "target": "落在一截长窗轨上相隔的灰屑",
+      "score": 76,
+      "appeal": 3.25,
+      "kind": "routine",
+      "frames": [
+        "顺轨查看多处散屑",
+        "沿轨连续收拢散屑",
+        "聚到一处再用纸捡"
+      ],
+      "reasons": [],
+      "reserve": false,
+      "watch": {
+        "mode": "outcome",
+        "driver": "routine",
+        "effectKey": "分散变为聚拢",
+        "route": "handoff",
+        "resultType": "move",
+        "owner": "assisted",
+        "scope": "local",
+        "proofRead": {
+          "visible": true,
+          "solves": true,
+          "observation": "以折纸为固定点，原先沿长轨隔开的绒团集中到近端，两粒细灰仍在后面。",
+          "nextStep": "先朝这一处下纸巾捡起，余粒另擦，不承诺整段一次收净。"
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "pain": "一圈窗轨看着就不想开始",
+      "benefit": "把一整扇窗拆成能看见进度的小段",
+      "target": "窗框接缝前的一带灰白浮尘",
+      "score": 50,
+      "appeal": 1.75,
+      "kind": "routine",
+      "frames": [
+        "顺轨查看灰线",
+        "沿轨滑过一段",
+        "局部露底保留后段"
+      ],
+      "reasons": [
+        "商业分 50 低于 70",
+        "缺乏具体购买动机",
+        "产品与需求关联不足",
+        "局部变化未解决购买问题 · 能找到眼下的停点，但无法从露底看出原本不想开始的人为何会买刷。"
+      ],
+      "reserve": false,
+      "watch": {
+        "mode": "story",
+        "driver": "routine",
+        "effectKey": "单段局部显底",
+        "route": "ritual",
+        "resultType": "surface",
+        "owner": "product",
+        "scope": "local",
+        "proofRead": {
+          "visible": true,
+          "solves": false,
+          "observation": "以中间拼缝为准，前方出现浅带，另一侧的灰色没动，垫前仍有细灰。",
+          "nextStep": "能找到眼下的停点，但无法从露底看出原本不想开始的人为何会买刷。"
+        }
+      }
+    },
+    {
+      "id": "J01",
+      "pain": "凸条旁窄边蒙着浅灰，原本的黑色只在末端露出一点",
+      "benefit": "能看见窄边从灰白显出原来的深色，满足最想刷到那条边的强迫感",
+      "target": "黑色轨根上的干燥灰白浮尘",
+      "score": 76,
+      "appeal": 3.25,
+      "kind": "satisfaction",
+      "frames": [
+        "顺轨查看灰线",
+        "沿轨滑过一段",
+        "局部露底保留后段"
+      ],
+      "reasons": [
+        "与此前方向 H08 的需求或画面重复"
+      ],
+      "reserve": false,
+      "watch": {
+        "mode": "sensory",
+        "driver": "pleasure",
+        "effectKey": "单段局部显底",
+        "route": "reveal",
+        "resultType": "surface",
+        "owner": "product",
+        "scope": "local",
+        "proofRead": {
+          "visible": true,
+          "solves": true,
+          "observation": "白瓷和磕口位置不变，末端那点黑沿着垫尾延长，前方仍有浅灰。",
+          "nextStep": "清理时能直接看出哪一截已显底，从交界处继续，浮灰仍需收尾。"
+        }
+      }
+    },
+    {
+      "id": "L03",
+      "pain": "窗框交角最里侧留着月牙状浮灰，手想靠近又顶在立边前",
+      "benefit": "让伸出握柄的垫端替手先靠近窗框尽头，能看到到底碰到哪一段",
+      "target": "直凸轨与竖边交界前的一小段月牙浮尘",
+      "score": 82,
+      "appeal": 2.75,
+      "kind": "story",
+      "frames": [
+        "手背逼近立边灰弧",
+        "伸出垫端先触近角灰弧",
+        "角内灰弧断开一撮移至外侧直段"
+      ],
+      "reasons": [
+        "购买动机和可见结果相同，不能只换机位或道具"
+      ],
+      "reserve": false,
+      "watch": {
+        "mode": "outcome",
+        "driver": "comfort",
+        "effectKey": "由内回拨到外侧",
+        "route": "constraint",
+        "resultType": "move",
+        "owner": "product",
+        "scope": "local",
+        "proofRead": {
+          "visible": true,
+          "solves": true,
+          "observation": "以左下方的直角接缝为准，先有连续灰弧，垫尖触到厚边时指节还在外面。回拉抬刷后弧中露白，直段多出那一撮，缝内仍有细灰。",
+          "nextStep": "我可以停住往框里挤的手，改在外面直段接着处理移出来的那撮灰。留在缝里的细灰仍需另看。"
+        }
+      }
+    },
+    {
+      "id": "L05",
+      "pain": "手里拿着干净的白纸，却不知道刷过的这段会不会还留下明显黑印",
+      "benefit": "让看上去变浅的一段接受纸面残灰复核，回应家人眼里还没擦好的担心",
+      "target": "相邻两段轨根可见灰线和对折白纸",
+      "score": 70,
+      "appeal": 2.75,
+      "kind": "comparison",
+      "frames": [
+        "白纸对折对准两段灰线",
+        "单刷右段再分角取灰",
+        "同纸并排核对两处印迹"
+      ],
+      "reasons": [
+        "缺少对应实拍，列入储备，不占主稿名额"
+      ],
+      "reserve": true,
+      "watch": {
+        "mode": "objection",
+        "driver": "confidence",
+        "effectKey": "对照残留差异",
+        "route": "decision",
+        "resultType": "surface",
+        "owner": "product",
+        "scope": "comparison",
+        "proofRead": {
+          "visible": true,
+          "solves": true,
+          "observation": "相邻等长灰线仅右侧受刷，若右段变浅且同纸右角较淡，可对照左角核查。",
+          "nextStep": "差异成立时可判断这段是否还要补擦，若留印相近就没有推荐根据。"
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "pain": "叶碎卡在凸边根，扫到尽头还得用指尖一点点捡",
+      "benefit": "让轨道深处的碎叶自己有个可倒掉的落点，折起纸就能拿去丢",
+      "target": "靠着凸条的一小排干燥黄叶碎片",
+      "score": 70,
+      "appeal": 3.25,
+      "kind": "routine",
+      "frames": [
+        "空纸边前留一排碎叶",
+        "沿轨推过固定边沿",
+        "越过边沿停住再折起"
+      ],
+      "reasons": [
+        "购买欲或可见回报不足，需要明确动作带来的收益并重新盲评"
+      ],
+      "reserve": false,
+      "watch": {
+        "mode": "outcome",
+        "driver": "relief",
+        "effectKey": "越过边沿落定",
+        "route": "handoff",
+        "resultType": "move",
+        "owner": "assisted",
+        "scope": "local",
+        "proofRead": {
+          "visible": true,
+          "solves": true,
+          "observation": "固定纸口起初空着，两片黄叶先后越过纸边，提刷时都在纸内，棱脚仍留细末。",
+          "nextStep": "手只需折起已承接两片叶的信封，这两片不用再从槽里捏到纸上。"
+        }
+      }
+    }
+  ],
+  "votes": [
+    [
+      {
+        "candidateId": "H03",
+        "score": 91,
+        "scores": {
+          "hook": 15,
+          "need": 14,
+          "benefit": 13,
+          "proof": 18,
+          "scene": 9,
+          "sound": 9,
+          "pace": 9,
+          "conversion": 4
+        },
+        "reasons": [],
+        "passed": true,
+        "challenge": {
+          "skip": "若握柄展示占满中段，美甲缩回带来的好奇会在绒点移动前耗尽。",
+          "bypass": "已有带柄细刷并且无需伸指拨灰的观众，增购意愿较弱。",
+          "visual": "莓色甲尖先探后缩再握柄，关注的是手指和脏缝的上下距离。",
+          "decision": "keep"
+        }
+      },
+      {
+        "candidateId": "M02",
+        "score": 85,
+        "scores": {
+          "hook": 13,
+          "need": 13,
+          "benefit": 12,
+          "proof": 19,
+          "scene": 8,
+          "sound": 8,
+          "pace": 9,
+          "conversion": 3
+        },
+        "reasons": [],
+        "passed": true,
+        "challenge": {
+          "skip": "说到折纸才露出绿柄会让人误以为是在教折小簸箕。",
+          "bypass": "碎叶已在外侧宽台面时，用旧信封顺手兜起就够。",
+          "visual": "唯一有清楚的接收面，黄叶从轨根越过白纸边再由人折走。",
+          "decision": "keep"
+        }
+      }
+    ],
+    [
+      {
+        "candidateId": "H03",
+        "score": 75,
+        "scores": {
+          "hook": 13,
+          "need": 12,
+          "benefit": 8,
+          "proof": 17,
+          "scene": 8,
+          "sound": 8,
+          "pace": 7,
+          "conversion": 2
+        },
+        "reasons": [
+          "总分不足 85",
+          "创意重复",
+          "独立反证退回，六秒动作结束后还在指甲和手柄间停留，观众已懂手不用下去，缺少继续看的理由。，甲尖缩回有记忆点，产品出现后却和蓝绒稿一样只见单边推绒。"
+        ],
+        "passed": false,
+        "challenge": {
+          "skip": "六秒动作结束后还在指甲和手柄间停留，观众已懂手不用下去，缺少继续看的理由。",
+          "bypass": "换一把有柄小刷也能让刚做过美甲的手远离一丁点绒屑。",
+          "visual": "甲尖缩回有记忆点，产品出现后却和蓝绒稿一样只见单边推绒。",
+          "decision": "rewrite"
+        }
+      },
+      {
+        "candidateId": "M02",
+        "score": 84,
+        "scores": {
+          "hook": 12,
+          "need": 13,
+          "benefit": 12,
+          "proof": 19,
+          "scene": 8,
+          "sound": 8,
+          "pace": 9,
+          "conversion": 3
+        },
+        "reasons": [
+          "总分不足 85"
+        ],
+        "passed": false,
+        "challenge": {
+          "skip": "如果开头只讲刚换过盆，静音观众只看到一张纸，很可能当作园艺技巧划走。",
+          "bypass": "叶片散在开阔窗台上时，普通小扫帚配纸也能完成移交。",
+          "visual": "轨内碎片跨过静止纸沿再被折走，整组只有这里能追到松屑的下一站。",
+          "decision": "keep"
+        }
+      }
+    ],
+    [
+      {
+        "candidateId": "H03",
+        "score": 75,
+        "scores": {
+          "hook": 13,
+          "need": 12,
+          "benefit": 8,
+          "proof": 17,
+          "scene": 8,
+          "sound": 8,
+          "pace": 7,
+          "conversion": 2
+        },
+        "reasons": [
+          "总分不足 85",
+          "创意重复",
+          "独立反证退回，六秒动作结束后还在指甲和手柄间停留，观众已懂手不用下去，缺少继续看的理由。，甲尖缩回有记忆点，产品出现后却和蓝绒稿一样只见单边推绒。"
+        ],
+        "passed": false,
+        "challenge": {
+          "skip": "六秒动作结束后还在指甲和手柄间停留，观众已懂手不用下去，缺少继续看的理由。",
+          "bypass": "换一把有柄小刷也能让刚做过美甲的手远离一丁点绒屑。",
+          "visual": "甲尖缩回有记忆点，产品出现后却和蓝绒稿一样只见单边推绒。",
+          "decision": "rewrite"
+        }
+      },
+      {
+        "candidateId": "M02",
+        "score": 76,
+        "scores": {
+          "hook": 11,
+          "need": 12,
+          "benefit": 9,
+          "proof": 18,
+          "scene": 8,
+          "sound": 8,
+          "pace": 8,
+          "conversion": 2
+        },
+        "reasons": [
+          "总分不足 85",
+          "独立反证退回，折起信封时记住的是纸簸箕的小窍门，黄叶先越过固定纸沿再由左手合纸"
+        ],
+        "passed": false,
+        "challenge": {
+          "skip": "折起信封时记住的是纸簸箕的小窍门",
+          "bypass": "若叶片就在纸边用旧软刷拨上去即可",
+          "visual": "黄叶先越过固定纸沿再由左手合纸",
+          "decision": "rewrite"
+        }
+      }
+    ]
+  ],
+  "recovery": {
+    "id": "L03",
+    "before": 88,
+    "after": 70,
+    "appealBefore": 3,
+    "appealAfter": 3,
+    "losses": [
+      "商业分下降至少10分",
+      "购买欲跌破3分"
+    ]
+  },
+  "backup": {
+    "by": "M02",
+    "id": "H06",
+    "restored": true,
+    "script": {
+      "demo": {
+        "operation": "displace",
+        "outcome": "relocated",
+        "support": "documented",
+        "target": "落在一截长窗轨上相隔的灰屑",
+        "pain": "碎屑散在长轨多处，湿擦前想先集中处理",
+        "benefit": "把分散的浮屑赶到手边一处，纸巾有一个明确接手点",
+        "destination": "手停住，几撮灰绒已聚在折纸旁一个手指宽的范围，另有两粒留在后面",
+        "counterexample": "刷过后碎屑更分散，或者直接跳到纸上",
+        "basis": "说明图 Slide 示意握柄沿凸轨长向滑动，刷垫直接接触轨根的松散脏物，滑过一段再提起观察"
+      },
+      "scene": {
+        "condition": "餐桌边通风窗，室内侧直段凸轨，落在一截长窗轨上相隔的灰屑",
+        "baseline": "三撮小灰绒分落在轨根，手里的纸巾只能先碰到最近的一撮",
+        "check": "先定格纸还没动时的聚拢状态，灰散得更开就重做，最后才用纸捏起",
+        "fallback": "保留原需求，缩到一个清晰的接触和停手检查；仍看不清就撤回",
+        "motion": {
+          "contact": "纸巾先放在窗台外侧，灰垫沿凸起依次接触散屑，朝近侧收拢",
+          "change": "手停住，几撮灰绒已聚在折纸旁一个手指宽的范围，另有两粒留在后面",
+          "trace": "先定格纸还没动时的聚拢状态，灰散得更开就重做，最后才用纸捏起",
+          "limit": "画面标注 Demo lang，限眼前接触动作和局部变化，不外推清洁程度或适配范围"
+        },
+        "pitch": {
+          "form": "routine",
+          "hook": "拿着纸巾来回找，镜头沿窗轨又发现两撮",
+          "turn": "纸巾先放在窗台外侧，灰垫沿凸起依次接触散屑，朝近侧收拢",
+          "payoff": "手停住，几撮灰绒已聚在折纸旁一个手指宽的范围，另有两粒留在后面"
+        },
+        "claim": "process",
+        "path": {
+          "kind": "routine",
+          "reason": "想先把分散的绒团赶到手边，再让纸巾有清晰可捏的位置。",
+          "claim": "本次相隔的几撮松绒随垫靠拢，纸未动时就能看见它们挨在一起。",
+          "test": "illustration",
+          "reject": "松绒越来越散，或者靠纸巾先扫在一起才出现聚团。"
+        }
+      },
+      "action": "纸巾先放在窗台外侧，灰垫沿凸起依次接触散屑，朝近侧收拢",
+      "after": "手停住，几撮灰绒已聚在折纸旁一个手指宽的范围，另有两粒留在后面"
+    }
+  }
+}

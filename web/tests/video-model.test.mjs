@@ -15,3 +15,10 @@ test('Linktimes model choices use supported resolution and omit private routing 
   assert.deepEqual([info.min, info.max], [2, 8]);
   assert.equal(JSON.stringify(info).includes('internal'), false);
 });
+test('H3 默认值、任务选择及短镜头时长',async()=>{
+  const {shotModel}=await import('../scripts/video-model.mjs');
+  const options=videoOptions(['other','minimax-h3-route-e'].map(model=>({model,resolutions:['720P'],durationRange:[5,15]})));
+  assert.deepEqual(shotModel(options,null,3),{model:'minimax-h3-route-e',resolution:'720P',duration:5});
+  assert.equal(shotModel(options,{model:'other'},6).model,'other');
+  assert.throws(()=>shotModel(options,null,16));
+});

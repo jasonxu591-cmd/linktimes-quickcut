@@ -1,3 +1,5 @@
+import { basename, resolve } from 'node:path';
+import { rememberTask } from './workspace-resume.mjs';
 import { markProject, taskVideoPreference } from './project-status.mjs';
 
 const [project, state, ...words] = process.argv.slice(2);
@@ -12,7 +14,10 @@ try {
     throw new Error('请在 --note 后填写一段剪辑更新文字');
   }
   if (state === 'video-model') console.log(JSON.stringify(taskVideoPreference(project)));
-  else markProject(project, state, stage.join(' '), { note });
+  else {
+    markProject(project, state, stage.join(' '), { note });
+    rememberTask(basename(resolve(project)));
+  }
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

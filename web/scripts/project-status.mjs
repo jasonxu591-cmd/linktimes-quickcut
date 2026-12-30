@@ -533,6 +533,7 @@ function projectDetails(snapshot, onStatusCheck) {
   return {
     id,
     archivePath,
+    ...(lstatSync(join(archivePath,'edit-plan.json'), {throwIfNoEntry:false})?.isFile() ? {hasStoryboard:true} : {}),
     title: id.slice(9).replaceAll('_', ' · '),
     date: `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)}`,
     state: status.state,
@@ -812,7 +813,7 @@ export function projectExportTarget(id, version, revision) {
   }
   const delivery = join(project, deliveryFolder, folder);
   const plan = publicationPlan(path) ?? publicationPlan(delivery);
-  if (!plan) return { status: 409, error: '请先为当前版本准备发布方案，再确认导出' };
+
   if (videos.length > 1) return { status: 409, error: '当前交付目录有多条旧成片，请先整理成片再重试' };
   return { project, path, trackingPath: film.path, delivery, plan, revision, duration: film.expectedDuration, group, previous: videos[0], stage: exportStage };
 }

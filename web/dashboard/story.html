@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分镜工作台 · Linktimes 快剪</title><link rel="stylesheet" href="/story.css"><script type="module" src="/story.js"></script></head>
+<body>
+<header><a href="/tasks">‹ 剪辑任务</a><strong id="title">分镜工作台</strong>
+<span id="status" role="status">加载中…</span><button id="save">保存分镜</button><button id="build" class="primary">生成预览工程</button></header>
+<div id="pending" hidden><span>请在当前 Agent 对话中发送「匹配分镜」。完成后此页自动更新。</span> <button id="cancel">取消匹配</button></div>
+<main>
+<aside><div class="bar"><h2>项目素材</h2><button id="upload">＋ 导入素材</button></div>
+<input hidden id="files" multiple type="file" accept=".mp4,.m4v,.mov,.webm,.png,.jpg,.jpeg,.webp,.wav,.mp3,.m4a">
+<p>导入本机图片、视频和配音。填写标签可以提高匹配准确度。</p>
+<div id="assets"></div></aside>
+<section>
+<div class="bar"><h1>分镜工作台</h1><select id="aspect" aria-label="画幅"><option value="portrait">竖屏 9:16</option><option value="landscape">横屏 16:9</option></select>
+<button id="add">＋ 添加镜头</button><button id="match">本地匹配</button><button id="agent" class="accent">Agent 匹配</button></div>
+<div class="voice"><select id="voice" aria-label="配音"></select><button id="align">按配音时长分配</button><span id="summary"></span></div>
+<p>Agent 会在当前会话查看本项目文案、图片缩略图和视频抽帧。仅按本机标签和关键词筛选可选「本地匹配」。两种方式均跳过锁定镜头。拖动镜号可排序。生成时画面居中裁切，原视频静音。</p>
+<div id="shots"></div>
+</section>
+</main>
+</body></html>

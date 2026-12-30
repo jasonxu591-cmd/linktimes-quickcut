@@ -45,3 +45,17 @@ test('rolls back a newly created directory if task registration fails', t => {
   assert.throws(() => createProject({ title: 'test' }, { ...options, register() { throw new Error('database unavailable'); } }), /database unavailable/);
   assert.deepEqual(readdirSync(options.archiveRoot), []);
 });
+
+test('keeps a product reference brief pending without assuming recording or creating shots', t => {
+  const options = fixture(t);
+  const brief = '产品图和清洁参考片，菲律宾市场，不露脸';
+  for (const input of [{ title: '窗户清洁刷', brief }, { title: '窗户清洁刷', brief, kind: 'auto' }]) {
+    const { directory } = createProject(input, options);
+    const saved = JSON.parse(readFileSync(join(directory, 'quickcut.json')));
+    assert.equal(saved.kind, 'auto');
+    assert.equal(saved.brief, brief);
+    assert.equal(options.records.at(-1)[1], 'paused');
+    assert.deepEqual(readdirSync(join(directory, '02-剪辑工程')), []);
+    assert.ok(!readdirSync(directory).includes('edit-plan.json'));
+  }
+});

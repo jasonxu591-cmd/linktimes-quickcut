@@ -44,8 +44,8 @@ function showStatus({ state, nickname, workspace, accountId, reason }) {
   button.setAttribute('aria-label', button.title);
   if (loginButton && !loginPolling) loginButton.disabled = state === 'missing' || state === 'upgrade_required';
   if (state === 'signed_out' && reason === 'expired') message('登录已过期，点击“连接 Linktimes”重新登录。');
-  else if (state === 'missing') message('尚未安装 Linktimes，请让 Codex 完成安装后重新检测。');
-  else if (state === 'upgrade_required') message('请让 Codex 检查或升级 Linktimes 后重新检测。');
+  else if (state === 'missing') message('尚未安装 Linktimes，请让 Agent 完成安装后重新检测。');
+  else if (state === 'upgrade_required') message('请让 Agent 检查或升级 Linktimes 后重新检测。');
 }
 
 async function refreshStatus() {
@@ -109,7 +109,7 @@ loginButton?.addEventListener('click', async () => {
     } else finishLogin();
   } catch {
     finishLogin();
-    message('暂时无法连接，请重新检测或让 Codex 检查 Linktimes。');
+    message('暂时无法连接，请重新检测或让 Agent 检查 Linktimes。');
   }
 });
 

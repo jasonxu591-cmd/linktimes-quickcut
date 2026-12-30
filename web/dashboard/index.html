@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/components/confirm-dialog.css">
   <link rel="stylesheet" href="/product-library.css">
   <script type="module" src="/dashboard.js"></script>
+  <script type="module" src="/updates.js"></script>
 </head>
 <body>
   <header class="top">
@@ -22,12 +23,13 @@
         <span class="brand-copy">Linktimes <span class="brand-product">快剪</span></span>
       </a>
       <nav class="view-nav" aria-label="工作台视图">
-        <a href="/products" data-view="products">产品库</a>
-        <a href="/tasks" data-view="edit">剪辑任务</a>
-        <a href="/delivery" data-view="delivery">成品库</a>
+        <a href="/products" data-view="products"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M8 4l9 5"/></svg>产品库</a>
+        <a href="/tasks" data-view="edit"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18v14H3zM3 10h18M8 6l-3 4m10-4-3 4M10 13l4 2-4 2z"/></svg>剪辑任务</a>
+        <a href="/delivery" data-view="delivery"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>成品库</a>
+        <a href="/skills"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>创作技能</a>
+        <a class="template-link" href="/templates" data-view="templates" data-title="剪辑模板" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h18v16H3zM3 10h18M10 10v10"/></svg>模板</a>
       </nav>
       <div class="sync">
-        <a class="template-link" href="/templates" data-view="templates" data-title="剪辑模板" aria-current="page">模板</a>
         <div class="header-model">
           <button class="dropdown-trigger" type="button" popovertarget="model-menu" aria-label="视频模型"><span>读取视频模型…</span></button>
           <div id="model-menu" class="dropdown-menu" popover aria-label="选择视频模型">
@@ -63,7 +65,7 @@
       <button type="submit" aria-label="关闭安装指引">×</button>
     </form>
     <p class="cli-guide-copy">连接后可在剪辑中使用 Linktimes 配音、图片和视频生成能力。本地剪辑与预览可以先开始。</p>
-    <p class="cli-guide-copy">点击连接后，在本机自动打开的浏览器中完成账号授权。如果尚未安装或需要更新，把提示交给 Codex 处理即可。</p>
+    <p class="cli-guide-copy">点击连接后，在本机自动打开的浏览器中完成账号授权。如果尚未安装或需要更新，把提示交给 Agent 处理即可。</p>
     <p class="cli-guide-copy" data-login-status role="status" aria-live="polite"></p>
     <div class="cli-guide-actions">
       <button type="button" class="primary-button" data-login>连接 Linktimes</button>
@@ -91,11 +93,17 @@
         <h1 id="workspace-title">剪辑任务</h1>
         <p id="workspace-description">从素材到成片，逐条预览、修改和确认。</p>
       </div>
+      <a hidden id="resume-project">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></svg>
+        <strong>继续上次</strong><span></span>
+      </a>
+      <a class="primary-button create-trigger" href="/batches">批量创作</a>
       <button type="button" class="primary-button create-trigger" id="create-project" aria-haspopup="dialog">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
         新建剪辑
       </button>
     </header>
+    <a id="update-hint" hidden href="/about#updates"></a>
     <p id="project-created" class="project-created" role="status" hidden></p>
     <section id="product-view" class="product-library" aria-label="产品库" hidden>
       <div class="product-library-layout">
@@ -153,7 +161,7 @@
   <footer class="frame workspace-footer">
     <span>Linktimes 快剪</span>
     <span>工程与成片保存在本机</span>
-    <a href="/about">关于与开源说明</a>
+    <a href="/about">版本更新与开源说明</a>
   </footer>
   <dialog id="create-project-dialog" class="create-project-dialog" aria-labelledby="create-project-title" aria-describedby="create-project-description">
     <form id="create-project-form">
@@ -161,14 +169,17 @@
         <h2 id="create-project-title">新建剪辑</h2>
         <button type="button" class="dialog-close" data-close-create aria-label="关闭新建剪辑">×</button>
       </header>
-      <p id="create-project-description">先记下剪辑需求，再把视频素材交给 Codex 开始制作。</p>
+      <p id="create-project-description">选好方向后，在创作空间添加素材，也可以在对话里补充。</p>
       <div class="project-form-fields">
         <label for="project-title">项目名称</label>
-        <input id="project-title" name="title" required maxlength="80" placeholder="例如：新品便携风扇介绍" autocomplete="off">
+        <input id="project-title" name="title" maxlength="80" placeholder="选填，默认按需求命名" autocomplete="off">
         <fieldset class="project-kind">
           <legend>剪辑类型</legend>
-          <label><input type="radio" name="kind" value="recording" checked><span><strong>口播 / 录屏</strong><small>保留原声，整理剪点与字幕</small></span></label>
+          <label class="automatic"><input type="radio" name="kind" value="auto" checked><span><strong>自动判断</strong><small>根据需求和素材判断，产品创作先出方案</small></span></label>
+          <label><input type="radio" name="kind" value="recording"><span><strong>口播 / 录屏</strong><small>保留原声，整理剪点与字幕</small></span></label>
           <label><input type="radio" name="kind" value="montage"><span><strong>素材混剪</strong><small>组合镜头，搭配配音与音乐</small></span></label>
+          <label><input type="radio" name="kind" value="script"><span><strong>文案成片</strong><small>拆分文案，匹配本地素材，生成可编辑工程</small></span></label>
+          <label><input type="radio" name="kind" value="creative"><span><strong>AI 创作</strong><small>先选创意，审分镜和画面，再制作</small></span></label>
         </fieldset>
         <label for="project-brief">剪辑需求 <span class="optional">选填</span></label>
         <textarea id="project-brief" name="brief" maxlength="8000" rows="5" placeholder="想剪什么内容？可以写下目标时长、画面比例、字幕和配音要求。"></textarea>

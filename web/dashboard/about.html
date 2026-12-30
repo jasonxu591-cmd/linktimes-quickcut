@@ -6,12 +6,31 @@
   <title>关于 Linktimes 快剪</title>
   <link rel="icon" href="/quickcut-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/updates.js"></script>
 </head>
 <body>
   <header class="top"><div class="frame top-inner"><a class="brand" href="/tasks"><img class="brand-icon" src="/quickcut-icon.svg" width="42" height="42" alt=""><span class="brand-copy">Linktimes 快剪</span></a></div></header>
   <main class="frame">
     <h1>关于 Linktimes 快剪</h1>
-    <p>本地 AI 剪辑工作台。用 Codex 整理素材和剪辑计划，在可编辑工程中预览、修改，确认后导出成片。</p>
+    <section id="updates" aria-label="快剪版本更新">
+      <div><strong id="version">快剪版本</strong><p role="status" id="update-message">正在读取版本…</p>
+        <small id="checked"></small> <a id="release" hidden target="_blank" rel="noopener noreferrer">更新说明 ↗</a>
+      </div>
+      <div class="update-actions">
+        <button class="open-project" id="check-update">检查更新</button>
+        <button hidden class="primary-button" id="install-update">安装新版</button>
+      </div>
+      <dialog id="update-dialog">
+        <form method="dialog">
+          <h2>更新共享快剪</h2>
+          <p id="update-description"></p>
+          <p>请先保存所有窗口中的编辑。快剪会验证发行包、备份程序并重启本机工作台。所有助手将共用新版，项目与素材保留。</p>
+          <div class="update-actions"><button autofocus value="cancel" class="open-project">稍后</button>
+          <button value="install" class="primary-button">确认更新</button></div>
+        </form>
+      </dialog>
+    </section>
+    <p>本地 AI 剪辑工作台。用 Agent 整理素材和剪辑计划，在可编辑工程中预览、修改，确认后导出成片。</p>
     <p>原始素材、剪辑工程和成片保存在本机。选择配音、图片、视频生成或字幕擦除时，通过 Linktimes CLI 调用对应服务。</p>
     <p>时间线编辑与渲染采用 OpenFilm 0.5.8，共用表情来自 Google Noto Emoji。</p>
     <p><a href="/LICENSE">项目许可</a> · <a href="/THIRD_PARTY_NOTICES.md">依赖及素材说明</a></p>

@@ -97,7 +97,7 @@ export function createCliBridge({ run = promisify(execFile), spawnProcess = spaw
     const detected = await discover();
     if (!detected.entry) {
       login = { state: 'failed', reason: detected.state, message: detected.state === 'missing'
-        ? '尚未安装 Linktimes，请让 Codex 完成安装后重试。' : '请让 Codex 检查或升级 Linktimes 后重试。' };
+        ? '尚未安装 Linktimes，请让 Agent 完成安装后重试。' : '请让 Agent 检查或升级 Linktimes 后重试。' };
       return readLoginStatus();
     }
     login = { state: 'waiting', message: '请在本机自动打开的账号中心页面完成登录。' };
@@ -128,14 +128,14 @@ export function createCliBridge({ run = promisify(execFile), spawnProcess = spaw
         if (settled) return;
         output += chunk.toString();
         if (output.length > limits.maxBuffer) {
-          finish({ state: 'failed', message: '登录返回异常，请重试或让 Codex 检查 Linktimes。' });
+          finish({ state: 'failed', message: '登录返回异常，请重试或让 Agent 检查 Linktimes。' });
           terminate();
         }
       });
       // The CLI opens its one-use login link itself. Never send stderr to the dashboard.
       child.stderr.on('data', () => {});
       child.once('error', () => {
-        finish({ state: 'failed', message: '无法启动 Linktimes 登录，请让 Codex 检查安装。' });
+        finish({ state: 'failed', message: '无法启动 Linktimes 登录，请让 Agent 检查安装。' });
       });
       child.once('close', code => {
         cancel(forceStop);
@@ -162,7 +162,7 @@ export function createCliBridge({ run = promisify(execFile), spawnProcess = spaw
       };
     } catch {
       child = undefined;
-      finish({ state: 'failed', message: '无法启动 Linktimes 登录，请让 Codex 检查安装。' });
+      finish({ state: 'failed', message: '无法启动 Linktimes 登录，请让 Agent 检查安装。' });
     }
     return readLoginStatus();
   }

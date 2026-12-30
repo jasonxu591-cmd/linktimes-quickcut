@@ -1,4 +1,4 @@
 interface:
   display_name: "Linktimes 快剪"
-  short_description: "剪辑本机录屏与素材，预览修改字幕和镜头，确认后导出并归档成片"
-  default_prompt: "使用 $linktimes-quickcut 根据我提供的素材生成可预览的剪辑工程，确认后再导出。"
+  short_description: "分析参考片与产品素材，分阶段策划创作或剪辑本地视频，确认后导出"
+  default_prompt: "按项目快剪技能判断素材用途，产品创作先给我创意方案，分阶段确认后制作。"

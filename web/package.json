@@ -9,6 +9,7 @@
     "demo": "node scripts/demo.mjs",
     "build": "node scripts/build.mjs",
     "render": "node scripts/openfilm.mjs render",
+    "workspace:open": "node scripts/workspace-open.mjs",
     "dashboard": "node scripts/dashboard.mjs",
     "task": "node scripts/task.mjs",
     "preview": "node scripts/openfilm.mjs open",

@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { randomUUID } from 'node:crypto';
+import { createProject } from '../scripts/project-create.mjs';
+import { splitScript, matchShots } from '../dashboard/story-model.js';
+import { loadPlan, savePlan, mediaFile } from '../scripts/story-media.mjs';
+import { updatePlan } from '../scripts/story-api.mjs';
+import { generate } from '../scripts/story-build.mjs';
+import { run } from '../scripts/common.mjs';
+
+function project(t) {
+  const archiveRoot=mkdtempSync(join(tmpdir(),'story-'));
+  t.after(()=>rmSync(archiveRoot,{recursive:true,force:true}));
+  return createProject({kind:'script',title:'测试',brief:'海边的日落。\n露营灯亮了！'}, {archiveRoot,register(){}}).directory;
+}
+test('script creation splits copy, preserves long phrases and emoji', t=>{
+  const plan=loadPlan(project(t));
+  assert.deepEqual(plan.shots.map(s=>s.text),['海边的日落。','露营灯亮了！']);
+  const text='测试🎥'.repeat(20);
+  assert.equal(splitScript(text).map(s=>s.text).join(''),text);
+  assert.throws(()=>createProject({title:'空稿',kind:'script',brief:'  '}),/文案/);
+});
+test('matching respects locks, minimum length, annotations, synonyms and reuse',()=>{
+  const shots=splitScript('日落。日落。日落。便携。无关。海边。');
+  Object.assign(shots[0],{asset:'locked',locked:true,offset:2});
+  const assets=['sunset','晚霞','sunset-close','无题','包','海'].map(name=>({id:name,name:name+'.mp4',duration:8,kind:'video'}));
+  assets[2].duration=.3;
+  assets[3].labels='backpack';
+  assets[4].tags='收纳';
+  assets[5].labels='beach';
+  matchShots(shots,assets,false);
+  assert.deepEqual(shots.map(s=>s.asset),['locked','sunset','晚霞','包','','海']);
+  assert.equal(shots[0].offset,2);
+});
+test('rejects stray paths, invalid durations and symbolic links',t=>{
+  const dir=project(t), plan=loadPlan(dir);
+  plan.shots[0].asset='../file';
+  assert.throws(()=>updatePlan(plan,plan),/第 1 镜/);
+  Object.assign(plan.shots[0],{asset:'',seconds:-1});
+  assert.throws(()=>updatePlan(plan,plan),/时长/);
+  const id=randomUUID()+'.mp4';
+  symlinkSync(join(dir,'edit-plan.json'),join(dir,'01-原素材',id));
+  assert.throws(()=>mediaFile(dir,id));
+  assert.throws(()=>mediaFile(dir,'../etc/passwd'));
+});
+test('builds narrated OpenFilm previews, allows clean rebuild, protects Studio VTT',t=>{
+  const dir=project(t), plan=loadPlan(dir);
+  const image=randomUUID()+'.png', audio=randomUUID()+'.wav';
+  run('ffmpeg',['-v','error','-f','lavfi','-i','color=blue:s=320x240','-frames:v','1',join(dir,'01-原素材',image)]);
+  run('ffmpeg',['-v','error','-f','lavfi','-i','sine=duration=1',join(dir,'01-原素材',audio)]);
+  plan.assets=[{id:image,kind:'image'},{id:audio,kind:'audio',duration:1}];
+  plan.voice=audio;
+  plan.landscape=true;
+  for (const shot of plan.shots) Object.assign(shot,{asset:image,seconds:.5});
+  savePlan(dir,plan);
+  generate(dir);
+  const out=join(dir,'02-剪辑工程','latest');
+  const vtt=join(out,'assets','voiceover.vtt');
+  assert.match(readFileSync(vtt,'utf8'),/海边的日落/);
+  assert.doesNotMatch(readFileSync(join(out,'film.html'),'utf8'),/overlay/);
+  plan.shots[0].text='修改文案';
+  savePlan(dir,plan);
+  generate(dir);
+  assert.match(readFileSync(vtt,'utf8'),/修改文案/);
+  writeFileSync(vtt,'Studio 编辑');
+  assert.throws(()=>generate(dir),/手动修改/);
+  assert.equal(readFileSync(vtt,'utf8'),'Studio 编辑');
+});
+
+import {applyMatch,requestMatch,prepareMatch} from '../scripts/story-agent.mjs';
+test('Agent samples imported frames and only applies current unlocked choices',t=>{
+  const dir=project(t), initial=loadPlan(dir);
+  assert.throws(()=>requestMatch(initial),/导入/);
+  const id=randomUUID()+'.mp4';
+  run('ffmpeg',['-v','error','-f','lavfi','-i','testsrc2=s=320x240:d=3',join(dir,'01-原素材',id)]);
+  initial.assets=[{id,kind:'video',duration:3}];
+  initial.shots[1].locked=true;
+  const pending=requestMatch(initial);
+  const {token,assets}=prepareMatch(dir,pending);
+  t.after(()=>rmSync(assets[0].strip,{force:true}));
+  assert.equal(assets[0].times.length,3);
+  assert.ok(readFileSync(assets[0].strip).length>100);
+  const choice={shot:1,asset:id,offset:.5,reason:'测试画面'};
+  const submit=(...choices)=>applyMatch(pending,{token,choices});
+  assert.throws(()=>submit(),/逐一/);
+  assert.throws(()=>submit({...choice,shot:2}),/锁定/);
+  assert.throws(()=>submit({...choice,offset:2}),/范围/);
+  assert.throws(()=>submit({...choice,asset:'unknown'}),/素材/);
+  assert.throws(()=>applyMatch(requestMatch(initial),{token,choices:[choice]}),/失效/);
+  assert.equal(submit({...choice,asset:null}).shots[0].asset,'');
+  const result=submit(choice);
+  assert.equal(result.shots[0].offset,.5);
+  assert.deepEqual(result.shots[1],initial.shots[1]);
+  assert.throws(()=>applyMatch(result,{token,choices:[choice]}),/失效/);
+  savePlan(dir,{...result,revision:1},0);
+  assert.throws(()=>savePlan(dir,initial,0),/刷新/);
+});
